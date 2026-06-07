@@ -1,4 +1,5 @@
 import TiltCard from '@/components/TiltCard';
+import { portfolioContent } from '@/data/portfolioContent';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -6,8 +7,8 @@ import {
   Brain,
   Cloud,
   Code2,
-  Database,
   GitBranch,
+  Search,
   Server,
   Settings,
 } from 'lucide-react';
@@ -15,69 +16,35 @@ import { useEffect, useRef } from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const skillCategories = [
-  {
-    icon: Code2,
-    title: 'Programming',
-    skills: ['Python', 'SQL', 'Pandas', 'NumPy'],
-    color: 'from-blue-500 to-cyan-500',
-  },
-  {
-    icon: Brain,
-    title: 'ML / DL',
-    skills: ['Scikit-Learn', 'TensorFlow', 'PyTorch', 'Keras'],
-    color: 'from-purple-500 to-pink-500',
-  },
-  {
-    icon: Database,
-    title: 'Data Processing',
-    skills: ['Spark', 'Hadoop', 'Airflow', 'ETL Pipelines'],
-    color: 'from-green-500 to-emerald-500',
-  },
-  {
-    icon: Cloud,
-    title: 'Cloud & DevOps',
-    skills: ['AWS', 'Azure', 'Docker', 'Git'],
-    color: 'from-orange-500 to-amber-500',
-  },
-  {
-    icon: BarChart3,
-    title: 'Visualization',
-    skills: ['Matplotlib', 'Seaborn', 'Plotly', 'PowerBI'],
-    color: 'from-red-500 to-rose-500',
-  },
-  {
-    icon: Server,
-    title: 'Deployment',
-    skills: ['FastAPI', 'Flask', 'REST APIs', 'Model Serving'],
-    color: 'from-indigo-500 to-violet-500',
-  },
-  {
-    icon: Settings,
-    title: 'ML Workflow',
-    skills: ['EDA', 'Feature Engineering', 'Hyperparameter Tuning', 'CV'],
-    color: 'from-teal-500 to-cyan-500',
-  },
-  {
-    icon: GitBranch,
-    title: 'Specializations',
-    skills: ['Computer Vision', 'NLP', 'Time Series', 'Fraud Detection'],
-    color: 'from-fuchsia-500 to-purple-500',
-  },
-];
+const iconMap = {
+  language: Brain,
+  graph: GitBranch,
+  genai: Settings,
+  retrieval: Search,
+  product: Server,
+  infra: Cloud,
+  languages: Code2,
+  workflow: BarChart3,
+};
 
-const coreSkills = [
-  'Regression',
-  'Classification',
-  'Clustering',
-  'Time Series',
-  'A/B Testing',
-  'NLP',
-  'Computer Vision',
-  'Deep Learning',
-  'MLOps',
-  'Statistical Analysis',
-];
+const colorMap = {
+  language: 'from-blue-500 to-cyan-500',
+  graph: 'from-purple-500 to-pink-500',
+  genai: 'from-green-500 to-emerald-500',
+  retrieval: 'from-orange-500 to-amber-500',
+  product: 'from-red-500 to-rose-500',
+  infra: 'from-indigo-500 to-violet-500',
+  languages: 'from-teal-500 to-cyan-500',
+  workflow: 'from-fuchsia-500 to-purple-500',
+};
+
+const skillCategories = portfolioContent.skills.map((category) => ({
+  ...category,
+  icon: iconMap[category.key],
+  color: colorMap[category.key],
+}));
+
+const coreSkills = portfolioContent.coreCompetencies;
 
 export default function Skills() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -180,10 +147,10 @@ export default function Skills() {
             Expertise
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            Technical <span className="text-gradient">Arsenal</span>
+            Technical <span className="text-gradient">Range</span>
           </h2>
           <p className="max-w-2xl mx-auto text-muted-foreground">
-            Tools and technologies I use to transform data into intelligent decisions
+            A stack organized around how I build: language systems, graph reasoning, GenAI products, and deployable APIs.
           </p>
         </div>
 
@@ -227,6 +194,9 @@ export default function Skills() {
                   <h3 className="text-lg font-semibold mb-3 group-hover:text-indigo-500 transition-colors">
                     {category.title}
                   </h3>
+                  <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
+                    {category.narrative}
+                  </p>
 
                   {/* Skills */}
                   <ul className="space-y-1.5">

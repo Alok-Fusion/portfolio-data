@@ -4,10 +4,14 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import ParticleBackground from '@/components/ParticleBackground';
 import Hero from '@/sections/Hero';
+import About from '@/sections/About';
 import Skills from '@/sections/Skills';
-import Experience from '@/sections/Experience';
 import Projects from '@/sections/Projects';
+import Research from '@/sections/Research';
+import Experience from '@/sections/Experience';
 import Education from '@/sections/Education';
+import Hackathons from '@/sections/Hackathons';
+import Writing from '@/sections/Writing';
 import Contact from '@/sections/Contact';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -45,10 +49,14 @@ function App() {
         {/* Main Content */}
         <main className="relative z-10">
           <Hero />
+          <About />
           <Skills />
-          <Experience />
           <Projects />
+          <Research />
+          <Experience />
           <Education />
+          <Hackathons />
+          <Writing />
           <Contact />
         </main>
 

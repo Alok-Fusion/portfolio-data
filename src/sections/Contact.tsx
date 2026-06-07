@@ -3,28 +3,30 @@ import { Mail, MapPin, Phone, Send, Github, Linkedin, ExternalLink, Sparkles } f
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { portfolioContent } from '@/data/portfolioContent';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+const { profile, contact } = portfolioContent;
 
 const contactInfo = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'kushwahaalok025@gmail.com',
-    href: 'mailto:kushwahaalok025@gmail.com',
+    value: profile.email,
+    href: `mailto:${profile.email}`,
   },
   {
     icon: Phone,
     label: 'Phone',
-    value: '+91 9137479236',
+    value: profile.phone,
     href: 'tel:+919137479236',
   },
   {
     icon: MapPin,
     label: 'Location',
-    value: 'Mumbai, India',
+    value: profile.location,
     href: '#',
   },
 ];
@@ -33,17 +35,17 @@ const socialLinks = [
   {
     icon: Github,
     label: 'GitHub',
-    href: 'https://github.com/Alok-Fusion',
+    href: profile.github,
   },
   {
     icon: Linkedin,
     label: 'LinkedIn',
-    href: 'https://linkedin.com/in/akushwaha-j',
+    href: profile.linkedin,
   },
   {
     icon: ExternalLink,
     label: 'Portfolio',
-    href: 'https://alok-kushwaha.vercel.app',
+    href: profile.portfolio,
   },
 ];
 
@@ -180,10 +182,10 @@ export default function Contact() {
             Get In Touch
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            Let's <span className="text-gradient">Connect</span>
+            {contact.headline.split('Useful')[0]}<span className="text-gradient">Useful AI</span>
           </h2>
           <p className="max-w-2xl mx-auto text-muted-foreground">
-            Have a project in mind? Let's build something intelligent together.
+            {contact.cta.join(' ')}
           </p>
         </div>
 
@@ -261,7 +263,7 @@ export default function Contact() {
                     </label>
                     <Input
                       type="text"
-                      placeholder="John Doe"
+                      placeholder="Your name"
                       value={formData.name}
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
@@ -276,7 +278,7 @@ export default function Contact() {
                     </label>
                     <Input
                       type="email"
-                      placeholder="john@example.com"
+                      placeholder="you@example.com"
                       value={formData.email}
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
@@ -292,7 +294,7 @@ export default function Contact() {
                     Your Message
                   </label>
                   <Textarea
-                    placeholder="Tell me about your project..."
+                    placeholder="Tell me about the AI role, research problem, or product you are building..."
                     value={formData.message}
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })

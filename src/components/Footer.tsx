@@ -1,4 +1,5 @@
 import { Heart, Github, Linkedin, Mail } from 'lucide-react';
+import { portfolioContent } from '@/data/portfolioContent';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -28,7 +29,7 @@ export default function Footer() {
           {/* Social Links */}
           <div className="flex items-center gap-3">
             <a
-              href="https://github.com/Alok-Fusion"
+              href={portfolioContent.profile.github}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-lg text-muted-foreground hover:text-indigo-500 hover:bg-indigo-500/10 transition-all duration-300"
@@ -36,7 +37,7 @@ export default function Footer() {
               <Github className="h-4 w-4" />
             </a>
             <a
-              href="https://linkedin.com/in/akushwaha-j"
+              href={portfolioContent.profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-lg text-muted-foreground hover:text-indigo-500 hover:bg-indigo-500/10 transition-all duration-300"
@@ -44,7 +45,7 @@ export default function Footer() {
               <Linkedin className="h-4 w-4" />
             </a>
             <a
-              href="mailto:kushwahaalok025@gmail.com"
+              href={`mailto:${portfolioContent.profile.email}`}
               className="p-2 rounded-lg text-muted-foreground hover:text-indigo-500 hover:bg-indigo-500/10 transition-all duration-300"
             >
               <Mail className="h-4 w-4" />

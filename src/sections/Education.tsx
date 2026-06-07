@@ -1,55 +1,16 @@
 import { useEffect, useRef } from 'react';
-import { GraduationCap, Calendar, Award, BookOpen, Sparkles } from 'lucide-react';
+import { GraduationCap, Calendar, Award, BookOpen } from 'lucide-react';
+import { portfolioContent } from '@/data/portfolioContent';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const education = [
-  {
-    degree: 'MSc Data Science',
-    institution: 'SIES College of Arts, Science and Commerce',
-    period: 'Jul 2024 - May 2026',
-    score: '8.57 CGPA',
-    description: 'Advanced studies in machine learning, statistical modeling, and big data analytics.',
-    icon: GraduationCap,
-    color: 'from-indigo-500 to-purple-500',
-  },
-  {
-    degree: 'BSc Information Technology',
-    institution: 'SIES College of Arts, Science and Commerce',
-    period: 'Jun 2021 - May 2024',
-    score: '9.03 CGPA',
-    description: 'Foundation in programming, database management, and software development.',
-    icon: BookOpen,
-    color: 'from-purple-500 to-pink-500',
-  },
-  {
-    degree: '12th Grade (HSC)',
-    institution: "P.V.G's Vidya Bhawan High School and Junior College",
-    period: 'Feb 2021',
-    score: '83.67%',
-    description: 'Science stream with focus on Mathematics and Computer Science.',
-    icon: Award,
-    color: 'from-pink-500 to-rose-500',
-  },
-  {
-    degree: '10th Grade (SSC)',
-    institution: 'New Model English High School',
-    period: 'Mar 2019',
-    score: '71.2%',
-    description: 'Secondary education with strong academic foundation.',
-    icon: Award,
-    color: 'from-rose-500 to-orange-500',
-  },
-];
-
-const certifications = [
-  'Google Data Analytics',
-  'Python Programming',
-  'Machine Learning Projects',
-  'GenAI Projects',
-];
+const education = portfolioContent.education.map((item, index) => ({
+  ...item,
+  icon: index === 0 ? GraduationCap : BookOpen,
+  color: index === 0 ? 'from-indigo-500 to-purple-500' : 'from-purple-500 to-pink-500',
+}));
 
 export default function Education() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -166,10 +127,10 @@ export default function Education() {
             Academic Background
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            Education & <span className="text-gradient">Certifications</span>
+            Education & <span className="text-gradient">Foundations</span>
           </h2>
           <p className="max-w-2xl mx-auto text-muted-foreground">
-            My academic journey and professional certifications
+            Formal training in data science, software engineering, and research-backed AI development.
           </p>
         </div>
 
@@ -217,8 +178,11 @@ export default function Education() {
                         {edu.period}
                       </p>
 
+                      <p className="text-sm text-muted-foreground mb-2">
+                        {edu.focus}
+                      </p>
                       <p className="text-sm text-muted-foreground">
-                        {edu.description}
+                        {edu.achievement}
                       </p>
                     </div>
                   </div>
@@ -234,26 +198,31 @@ export default function Education() {
             })}
           </div>
 
-          {/* Certifications */}
+          {/* Academic Signals */}
           <div className="lg:col-span-1">
             <div className="cert-container sticky top-24 p-6 rounded-2xl bg-card border border-border/50 hover:border-indigo-500/30 transition-colors">
               <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
                 <Award className="h-5 w-5 text-indigo-500" />
-                Certifications
+                Academic Signals
               </h3>
 
               <div className="space-y-3">
-                {certifications.map((cert, index) => (
+                {education.map((edu, index) => (
                   <div
                     key={index}
                     className="cert-badge flex items-center gap-3 p-3 rounded-xl bg-secondary/50 hover:bg-indigo-500/10 transition-all duration-300 group cursor-default"
                   >
                     <div className="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center group-hover:bg-indigo-500/30 group-hover:scale-110 transition-all">
-                      <Sparkles className="h-4 w-4 text-indigo-500" />
+                      <Award className="h-4 w-4 text-indigo-500" />
                     </div>
-                    <span className="text-sm font-medium text-foreground group-hover:text-indigo-500 transition-colors">
-                      {cert}
-                    </span>
+                    <div>
+                      <p className="text-sm font-medium text-foreground group-hover:text-indigo-500 transition-colors">
+                        {edu.score}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {edu.degree}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -261,7 +230,7 @@ export default function Education() {
               {/* Additional Info */}
               <div className="mt-6 pt-6 border-t border-border/50">
                 <p className="text-xs text-muted-foreground text-center">
-                  Continuously learning and expanding my skillset through industry-recognized certifications
+                  Academic work anchors the research depth behind the portfolio's NLP, graph learning, and product engineering projects.
                 </p>
               </div>
             </div>

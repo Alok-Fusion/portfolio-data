@@ -1,5 +1,6 @@
 import TiltCard from '@/components/TiltCard';
 import { Button } from '@/components/ui/button';
+import { portfolioContent } from '@/data/portfolioContent';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BarChart3, ExternalLink, Filter, Github, Target } from 'lucide-react';
@@ -7,250 +8,24 @@ import { useEffect, useRef, useState } from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-type Category = 'all' | 'ml' | 'nlp' | 'cv' | 'data' | 'finance';
-
-interface Project {
-  title: string;
-  subtitle: string;
-  category: Category;
-  categoryLabel: string;
-  image: string;
-  accuracy?: string;
-  impact?: string;
-  description: string;
-  tech: string[];
-  highlights: string[];
-  github: string;
-  color: string;
-}
-
-const projects: Project[] = [
-  // DATA SCIENCE / ML PROJECTS
-  {
-    title: 'Wheat Crop Disease Detection',
-    subtitle: 'MSc Research - Computer Vision',
-    category: 'cv',
-    categoryLabel: 'Computer Vision',
-    image: '/project_wheat.jpg',
-    accuracy: '89%',
-    impact: '~15-20% accuracy improvement',
-    description:
-      'Research project for MSc Data Science focusing on wheat crop health detection using CNN and ML hybrid pipeline with preprocessing techniques.',
-    tech: ['Python', 'OpenCV', 'CNN', 'Scikit-learn', 'Matplotlib'],
-    highlights: [
-      'Applied CLAHE, resizing, and denoising preprocessing',
-      'Evaluated RandomForest, XGBoost, SVM with Bayesian optimization',
-      'Used Grad-CAM for interpretability and feature saliency',
-      'Reduced manual crop inspection effort significantly',
-    ],
-    github: 'https://github.com/Alok-Fusion',
-    color: 'from-green-500 to-emerald-500',
-  },
-  {
-    title: 'NemesisAI',
-    subtitle: 'NLP Debate Analytics Platform',
-    category: 'nlp',
-    categoryLabel: 'NLP',
-    image: '/project_nemesis.jpg',
-    accuracy: '88%',
-    impact: 'Persistent conversation analytics',
-    description:
-      'Advanced NLP platform for debate analytics using Transformer models to generate relevant counter-arguments and analyze conversation patterns.',
-    tech: ['Python', 'Flask', 'Transformers', 'MongoDB'],
-    highlights: [
-      '~88% relevance accuracy in counter-arguments',
-      'Persistent conversation analytics storage',
-      'Demonstrates reasoning-based NLP capabilities',
-      'Real-time debate flow analysis',
-    ],
-    github: 'https://github.com/Alok-Fusion',
-    color: 'from-purple-500 to-pink-500',
-  },
-  {
-    title: 'Fake Persona Detector',
-    subtitle: 'Fraud Classification System',
-    category: 'ml',
-    categoryLabel: 'Machine Learning',
-    image: '/project1.jpg',
-    accuracy: '80%+',
-    impact: 'Fintech fraud & KYC relevance',
-    description:
-      'Multimodal fraud detection system combining text embeddings (TF-IDF, Word2Vec) and image embeddings for fake persona identification.',
-    tech: ['Python', 'TF-IDF', 'Embeddings', 'Scikit-learn'],
-    highlights: [
-      '~80%+ accuracy in fake vs real classification',
-      'Direct relevance to fintech fraud & KYC',
-      'Image feature analysis integration',
-      'Text-based embedding classification',
-    ],
-    github: 'https://github.com/Alok-Fusion',
-    color: 'from-blue-500 to-cyan-500',
-  },
-  {
-    title: 'AI Reverse Image Search',
-    subtitle: 'Analytical Prototype',
-    category: 'cv',
-    categoryLabel: 'Computer Vision',
-    image: '/project_reverse.jpg',
-    impact: 'Fast similarity ranking',
-    description:
-      'Computer vision prototype for reverse image search using image hashing and embedding similarity metrics for fast image retrieval.',
-    tech: ['Python', 'Image Hashing', 'Embeddings', 'Similarity Metrics'],
-    highlights: [
-      'Fast similarity ranking algorithm',
-      'Image hashing for quick lookups',
-      'Embedding-based similarity matching',
-      'Reduced manual verification effort',
-    ],
-    github: 'https://github.com/Alok-Fusion',
-    color: 'from-cyan-500 to-teal-500',
-  },
-  {
-    title: 'MindMood',
-    subtitle: 'Emotion Analytics System',
-    category: 'nlp',
-    categoryLabel: 'NLP',
-    image: '/project_mindmood.jpg',
-    accuracy: '75-80%',
-    impact: 'Privacy-first local analytics',
-    description:
-      'Emotion detection and analytics platform using sentiment and emotion classifiers for behavioral analysis with privacy-focused design.',
-    tech: ['Python', 'Sentiment Analysis', 'Emotion Classifiers'],
-    highlights: [
-      '~75-80% emotion detection accuracy',
-      'Privacy-first local analytics approach',
-      'Behavioral pattern recognition',
-      'Real-time emotion tracking',
-    ],
-    github: 'https://github.com/Alok-Fusion',
-    color: 'from-pink-500 to-rose-500',
-  },
-  // DATA ANALYSIS / DATA EXTRACTION
-  {
-    title: 'PDF Measurement & BOQ Extraction',
-    subtitle: 'Industrial Analytics',
-    category: 'data',
-    categoryLabel: 'Data Extraction',
-    image: '/project_pdf.jpg',
-    impact: '60-70% effort reduction',
-    description:
-      'Automated PDF processing system for extracting measurements and Bill of Quantities data from construction documents using computer vision.',
-    tech: ['Python', 'OpenCV', 'PDF Processing', 'Pandas'],
-    highlights: [
-      '60-70% reduction in manual BOQ effort',
-      'Structured, traceable tabular outputs',
-      'Automated measurement extraction',
-      'Construction document parsing',
-    ],
-    github: 'https://github.com/Alok-Fusion',
-    color: 'from-orange-500 to-amber-500',
-  },
-  {
-    title: 'Missing Person Finder',
-    subtitle: 'Analytical System',
-    category: 'cv',
-    categoryLabel: 'Computer Vision',
-    image: '/project4.jpg',
-    accuracy: '92%',
-    impact: 'Faster candidate shortlisting',
-    description:
-      'Computer vision-based system for missing person identification using 128D deep metric embeddings and similarity ranking algorithms.',
-    tech: ['Python', 'OpenCV', 'KNN', 'Cosine Similarity'],
-    highlights: [
-      '128D deep metric embeddings',
-      'Cosine similarity & KNN retrieval',
-      '40% improvement in search latency',
-      'Structured lifecycle data tracking',
-    ],
-    github: 'https://github.com/Alok-Fusion',
-    color: 'from-indigo-500 to-violet-500',
-  },
-  // FINANCE / ECONOMIC DATA ANALYSIS
-  {
-    title: 'Financial Stress & Commodity Gap Analysis',
-    subtitle: 'Financial Data Analysis',
-    category: 'finance',
-    categoryLabel: 'Finance',
-    image: '/project_finance.jpg',
-    impact: 'Market imbalance detection',
-    description:
-      'Real analytical study of price gaps, spreads, and volatility patterns to identify financial stress periods through commodity vs financial movement.',
-    tech: ['Python', 'Pandas', 'NumPy', 'Statistical Analysis'],
-    highlights: [
-      'Identified stress periods via widening gaps',
-      'Price gaps & spreads analysis',
-      'Volatility pattern detection',
-      'Market imbalance interpretability',
-    ],
-    github: 'https://github.com/Alok-Fusion',
-    color: 'from-red-500 to-rose-500',
-  },
-  {
-    title: 'Commodity Price Trend Analysis',
-    subtitle: 'Time-Series Finance Analysis',
-    category: 'finance',
-    categoryLabel: 'Finance',
-    image: '/project_finance.jpg',
-    impact: 'Risk-aware decision making',
-    description:
-      'Comprehensive time-series analysis of commodity prices with rolling statistics, trend analysis, and comparative period studies.',
-    tech: ['Python', 'Pandas', 'NumPy', 'Rolling Statistics'],
-    highlights: [
-      'Trend analysis & pattern detection',
-      'Rolling mean & volatility tracking',
-      'Comparative period analysis',
-      'Unstable price regime detection',
-    ],
-    github: 'https://github.com/Alok-Fusion',
-    color: 'from-amber-500 to-yellow-500',
-  },
-  {
-    title: 'Inflation & Price Sensitivity Analysis',
-    subtitle: 'Economic Analytics',
-    category: 'finance',
-    categoryLabel: 'Finance',
-    image: '/project_finance.jpg',
-    impact: 'Macro-economic insights',
-    description:
-      'Economic analysis studying price changes across time windows and comparing commodity movement against inflationary pressure.',
-    tech: ['Python', 'Pandas', 'Economic Modeling'],
-    highlights: [
-      'Purchasing-power erosion analysis',
-      'Price change time-window studies',
-      'Commodity vs inflation comparison',
-      'Macro-economic analytical exposure',
-    ],
-    github: 'https://github.com/Alok-Fusion',
-    color: 'from-emerald-500 to-green-500',
-  },
-  {
-    title: 'Profit-Loss & Margin Analysis',
-    subtitle: 'Financial Case Studies',
-    category: 'finance',
-    categoryLabel: 'Finance',
-    image: '/project_finance.jpg',
-    impact: 'Business finance analytics',
-    description:
-      'Analytical case studies focusing on margin computation, break-even analysis, and scenario-based financial comparisons.',
-    tech: ['Python', 'Pandas', 'Financial Modeling'],
-    highlights: [
-      'Margin computation & analysis',
-      'Break-even point calculation',
-      'Scenario-based comparison',
-      'Practical business finance analytics',
-    ],
-    github: 'https://github.com/Alok-Fusion',
-    color: 'from-violet-500 to-purple-500',
-  },
-];
+const projects = portfolioContent.projects;
+type ProjectCategory = (typeof projects)[number]['category'];
+type Category = 'all' | ProjectCategory;
 
 const categories: { value: Category; label: string; count: number }[] = [
   { value: 'all', label: 'All Projects', count: projects.length },
-  { value: 'ml', label: 'Machine Learning', count: projects.filter(p => p.category === 'ml').length },
-  { value: 'nlp', label: 'NLP', count: projects.filter(p => p.category === 'nlp').length },
-  { value: 'cv', label: 'Computer Vision', count: projects.filter(p => p.category === 'cv').length },
-  { value: 'data', label: 'Data Extraction', count: projects.filter(p => p.category === 'data').length },
-  { value: 'finance', label: 'Finance Analytics', count: projects.filter(p => p.category === 'finance').length },
+  ...Array.from(
+    new Map(
+      projects.map((project) => [
+        project.category,
+        {
+          value: project.category,
+          label: project.categoryLabel,
+          count: projects.filter((item) => item.category === project.category).length,
+        },
+      ])
+    ).values()
+  ),
 ];
 
 export default function Projects() {
@@ -365,10 +140,10 @@ export default function Projects() {
             Portfolio
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            Featured <span className="text-gradient">Projects</span>
+            Shipped <span className="text-gradient">Systems</span>
           </h2>
           <p className="max-w-2xl mx-auto text-muted-foreground">
-            Showcasing my work in machine learning, computer vision, NLP, data extraction, and financial analytics
+            Seven projects across published research, GenAI products, RAG APIs, graph ML, computer vision, SaaS, and desktop software.
           </p>
         </div>
 
@@ -429,13 +204,10 @@ export default function Projects() {
                     {project.categoryLabel}
                   </div>
 
-                  {/* Accuracy/Impact Badge */}
-                  {(project.accuracy || project.impact) && (
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-indigo-500/90 text-white text-xs font-semibold flex items-center gap-1 shadow-lg">
-                      <Target className="h-3 w-3" />
-                      {project.accuracy || project.impact?.split(' ')[0]}
-                    </div>
-                  )}
+                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-indigo-500/90 text-white text-xs font-semibold flex items-center gap-1 shadow-lg">
+                    <Target className="h-3 w-3" />
+                    {project.metric}
+                  </div>
                 </div>
 
                 {/* Content */}
@@ -446,13 +218,13 @@ export default function Projects() {
                       {project.title}
                     </h3>
                     <p className="text-xs text-muted-foreground">
-                      {project.subtitle}
+                      {project.tagline}
                     </p>
                   </div>
 
                   {/* Description */}
-                  <p className="text-sm text-muted-foreground mb-3 line-clamp-2 flex-1">
-                    {project.description}
+                  <p className="text-sm text-muted-foreground mb-3 line-clamp-3 flex-1">
+                    {project.description.join(' ')}
                   </p>
 
                   {/* Tech Stack */}
@@ -474,15 +246,10 @@ export default function Projects() {
 
                   {/* Highlights */}
                   <ul className="space-y-1 mb-4">
-                    {project.highlights.slice(0, 2).map((highlight, hIndex) => (
-                      <li
-                        key={hIndex}
-                        className="text-xs text-muted-foreground flex items-start gap-1.5"
-                      >
-                        <BarChart3 className="h-3 w-3 text-indigo-500 mt-0.5 flex-shrink-0" />
-                        <span className="line-clamp-1">{highlight}</span>
-                      </li>
-                    ))}
+                    <li className="text-xs text-muted-foreground flex items-start gap-1.5">
+                      <BarChart3 className="h-3 w-3 text-indigo-500 mt-0.5 flex-shrink-0" />
+                      <span className="line-clamp-1">{project.highlight}</span>
+                    </li>
                   </ul>
 
                   {/* Actions */}
@@ -506,8 +273,11 @@ export default function Projects() {
                       variant="ghost"
                       size="sm"
                       className="text-muted-foreground hover:text-indigo-500 px-2 transition-colors"
+                      asChild
                     >
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`}>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
                     </Button>
                   </div>
                 </div>

@@ -16,7 +16,12 @@ const navLinks = [
   { name: 'Contact', href: '#contact' },
 ];
 
-export default function Navigation() {
+interface NavigationProps {
+  activeView?: 'portfolio' | 'resume';
+  onViewChange?: (view: 'portfolio' | 'resume') => void;
+}
+
+export default function Navigation({ activeView = 'portfolio', onViewChange }: NavigationProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
@@ -37,6 +42,11 @@ export default function Navigation() {
     setIsMobileMenuOpen(false);
   };
 
+  const switchView = (view: 'portfolio' | 'resume') => {
+    onViewChange?.(view);
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
@@ -52,7 +62,11 @@ export default function Navigation() {
             href="#home"
             onClick={(e) => {
               e.preventDefault();
-              scrollToSection('#home');
+              if (activeView === 'resume') {
+                switchView('portfolio');
+              } else {
+                scrollToSection('#home');
+              }
             }}
             className="text-xl font-bold text-gradient"
           >
@@ -61,7 +75,7 @@ export default function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
+            {activeView === 'portfolio' && navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
@@ -75,6 +89,17 @@ export default function Navigation() {
                 <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-indigo-500 transition-all duration-300 group-hover:w-1/2" />
               </a>
             ))}
+            <button
+              type="button"
+              onClick={() => switchView(activeView === 'resume' ? 'portfolio' : 'resume')}
+              className={`ml-2 px-4 py-2 text-sm font-semibold rounded-full transition-all ${
+                activeView === 'resume'
+                  ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/25'
+                  : 'bg-indigo-500/10 text-indigo-500 hover:bg-indigo-500 hover:text-white'
+              }`}
+            >
+              {activeView === 'resume' ? 'Portfolio' : 'Resume'}
+            </button>
           </div>
 
           {/* Theme Toggle & Mobile Menu */}
@@ -117,18 +142,27 @@ export default function Navigation() {
       >
         <div className="px-4 py-4 bg-background/95 backdrop-blur-xl border-b border-border/50 space-y-2">
           {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(link.href);
-              }}
-              className="block px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-indigo-500/10 rounded-lg transition-all"
-            >
-              {link.name}
-            </a>
+            activeView === 'portfolio' && (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(link.href);
+                }}
+                className="block px-4 py-3 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-indigo-500/10 rounded-lg transition-all"
+              >
+                {link.name}
+              </a>
+            )
           ))}
+          <button
+            type="button"
+            onClick={() => switchView(activeView === 'resume' ? 'portfolio' : 'resume')}
+            className="block w-full px-4 py-3 text-left text-sm font-semibold text-indigo-500 hover:text-foreground hover:bg-indigo-500/10 rounded-lg transition-all"
+          >
+            {activeView === 'resume' ? 'Portfolio' : 'Resume'}
+          </button>
         </div>
       </div>
     </nav>

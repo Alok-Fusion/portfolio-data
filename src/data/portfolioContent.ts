@@ -8,6 +8,7 @@ export const portfolioContent = {
     portfolio: 'https://portfolio-data-omega.vercel.app',
     linkedin: 'https://linkedin.com/in/akushwaha-j',
     github: 'https://github.com/Alok-Fusion',
+    medium: 'https://medium.com/@alokk9833',
   },
   hero: {
     headline: 'Researcher. Engineer. Builder.',
@@ -310,10 +311,38 @@ export const portfolioContent = {
     },
   ],
   writing: {
-    title: 'AI Cannibalism - The Model Collapse Problem',
     platform: 'Medium',
-    teaser:
-      'Most AI discussions focus on bigger models. This piece looks at the quieter failure mode: models recursively trained on AI-generated data until originality, diversity, and signal collapse. It is a practical explainer for engineers who care about dataset quality, synthetic data, and long-term model reliability.',
+    profileUrl: 'https://medium.com/@alokk9833',
+    articles: [
+      {
+        tag: 'NLP / Research',
+        title: 'Contracts are networks, not lists - I built an AI that finally gets that',
+        summary: 'Engineering story behind ClauseWise and why graph modeling beats flat clause lists for legal risk.',
+        publication: 'AI in Plain English / 2026',
+        url: 'https://medium.com/ai-in-plain-english/contracts-are-networks-not-lists-i-built-an-ai-that-finally-gets-that-3e1a9d83ff60',
+      },
+      {
+        tag: 'AI Safety',
+        title: 'AI cannibalism: when artificial intelligence feeds on itself',
+        summary: 'Deep-dive into model collapse and the feedback loop that silently degrades AI quality over generations.',
+        publication: 'Medium / Mar 2026',
+        url: 'https://medium.com/@alokk9833/ai-cannibalism-when-artificial-intelligence-feeds-on-itself-ccb73196c3bf',
+      },
+      {
+        tag: 'RAG / LLMs',
+        title: "RAG: the intelligence layer that will redefine AI's future",
+        summary: 'Why retrieval-augmented generation is becoming the backbone of trustworthy enterprise AI.',
+        publication: 'AI in Plain English / Nov 2025',
+        url: 'https://medium.com/ai-in-plain-english/rag-future-ai-2025-e94223ed3c34',
+      },
+      {
+        tag: 'Quantum Computing',
+        title: '2026: the year quantum computing changes everything',
+        summary: 'Why 2026 marks the commercial inflection point for quantum in finance, pharma, and AI infrastructure.',
+        publication: 'AI in Plain English / 2026',
+        url: 'https://medium.com/ai-in-plain-english/2026-the-year-quantum-computing-changes-everything-481ea79f7c52',
+      },
+    ],
   },
   contact: {
     headline: "Let's Build Useful AI",

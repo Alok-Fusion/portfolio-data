@@ -1,4 +1,4 @@
-import { Heart, Github, Linkedin, Mail } from 'lucide-react';
+import { Heart, Github, Linkedin, Mail, BookOpenText } from 'lucide-react';
 import { portfolioContent } from '@/data/portfolioContent';
 
 export default function Footer() {
@@ -43,6 +43,14 @@ export default function Footer() {
               className="p-2 rounded-lg text-muted-foreground hover:text-indigo-500 hover:bg-indigo-500/10 transition-all duration-300"
             >
               <Linkedin className="h-4 w-4" />
+            </a>
+            <a
+              href={portfolioContent.profile.medium}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-lg text-muted-foreground hover:text-indigo-500 hover:bg-indigo-500/10 transition-all duration-300"
+            >
+              <BookOpenText className="h-4 w-4" />
             </a>
             <a
               href={`mailto:${portfolioContent.profile.email}`}

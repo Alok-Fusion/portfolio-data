@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { portfolioContent } from '@/data/portfolioContent';
 import gsap from 'gsap';
-import { ArrowDown, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
+import { ArrowDown, BookOpenText, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef } from 'react';
 
 // Lazy load the 3D scene to prevent blocking initial render
@@ -268,6 +268,15 @@ export default function Hero() {
               className="p-3 rounded-full bg-secondary hover:bg-indigo-500/10 text-muted-foreground hover:text-indigo-500 transition-all duration-300 hover:scale-110 hover:-rotate-6"
             >
               <Linkedin className="h-5 w-5" />
+            </a>
+            <a
+              href={profile.medium}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-3 rounded-full bg-secondary hover:bg-indigo-500/10 text-muted-foreground hover:text-indigo-500 transition-all duration-300 hover:scale-110 hover:rotate-6"
+              title="Medium"
+            >
+              <BookOpenText className="h-5 w-5" />
             </a>
             <a
               href={`mailto:${profile.email}`}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Mail, MapPin, Phone, Send, Github, Linkedin, ExternalLink, Sparkles } from 'lucide-react';
+import { Mail, MapPin, Phone, Send, Github, Linkedin, ExternalLink, Sparkles, BookOpenText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -47,6 +47,11 @@ const socialLinks = [
     label: 'Portfolio',
     href: profile.portfolio,
   },
+  {
+    icon: BookOpenText,
+    label: 'Medium',
+    href: profile.medium,
+  },
 ];
 
 export default function Contact() {
@@ -60,6 +65,8 @@ export default function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
+  const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -150,16 +157,36 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    
-    setIsSubmitting(false);
-    setSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
-    
-    // Reset submitted state after 3 seconds
-    setTimeout(() => setSubmitted(false), 3000);
+    setSubmitted(false);
+    setSubmitError('');
+    setStatusMessage('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+      const result = await response.json().catch(() => ({ message: '' }));
+
+      if (!response.ok) {
+        throw new Error(result.message || 'Unable to send message right now.');
+      }
+
+      setSubmitted(true);
+      setStatusMessage(result.message || 'Message sent successfully.');
+      setFormData({ name: '', email: '', message: '' });
+      setTimeout(() => {
+        setSubmitted(false);
+        setStatusMessage('');
+      }, 4000);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Unable to send message right now.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -331,6 +358,18 @@ export default function Contact() {
                     </span>
                   )}
                 </Button>
+
+                {(statusMessage || submitError) && (
+                  <p
+                    className={`text-sm font-medium ${
+                      submitError ? 'text-red-500' : 'text-green-500'
+                    }`}
+                    role="status"
+                    aria-live="polite"
+                  >
+                    {submitError || statusMessage}
+                  </p>
+                )}
               </div>
             </form>
           </div>

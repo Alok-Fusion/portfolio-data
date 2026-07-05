@@ -108,7 +108,7 @@ export const portfolioContent = {
       ],
       tech: ['Python', 'Legal-BERT', 'GNN', 'PyTorch', 'HuggingFace'],
       highlight: 'Published in INDJCST 2026',
-      github: 'https://github.com/Alok-Fusion',
+      github: 'https://github.com/Alok-Fusion/clausewise',
       color: 'from-indigo-500 to-violet-500',
     },
     {
@@ -125,7 +125,7 @@ export const portfolioContent = {
       ],
       tech: ['Next.js', 'Node.js', 'Express', 'MongoDB', 'Gemini API', 'React'],
       highlight: 'Deployed full-stack AI platform',
-      github: 'https://github.com/Alok-Fusion',
+      github: 'https://github.com/Alok-Fusion/surevision_ai',
       color: 'from-purple-500 to-fuchsia-500',
     },
     {
@@ -142,7 +142,8 @@ export const portfolioContent = {
       ],
       tech: ['FastAPI', 'Gemini API', 'FAISS', 'Python', 'Render'],
       highlight: 'Deployed on Render',
-      github: 'https://github.com/Alok-Fusion',
+      github: 'https://github.com/Alok-Fusion/shl-assessment-recommender',
+      demo: 'https://shl-assignment-aeq2.onrender.com',
       color: 'from-cyan-500 to-blue-500',
     },
     {
@@ -159,7 +160,7 @@ export const portfolioContent = {
       ],
       tech: ['Python', 'PyTorch Geometric', 'GNN', 'Pandas', 'NetworkX'],
       highlight: 'Novel graph ML application for financial risk',
-      github: 'https://github.com/Alok-Fusion',
+      github: 'https://github.com/Alok-Fusion/graph-finance',
       color: 'from-emerald-500 to-teal-500',
     },
     {
@@ -176,8 +177,26 @@ export const portfolioContent = {
       ],
       tech: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'JWT', 'Nodemailer'],
       highlight: 'Built in 24 hours at Odoo VIT Hackathon',
-      github: 'https://github.com/Alok-Fusion',
+      github: 'https://github.com/Alok-Fusion/schedulix',
       color: 'from-amber-500 to-orange-500',
+    },
+    {
+      title: 'predeploy-check',
+      tagline: 'CLI tool that catches deployment failures before you push',
+      category: 'tools',
+      categoryLabel: 'OSS Tool',
+      image: '/project3.jpg',
+      metric: 'npm live',
+      description: [
+        'Render and Vercel deployments fail silently for predictable reasons — wrong Python package names, missing env vars, bad port configs.',
+        'predeploy-check is a Node.js CLI that scans your project for these patterns before you push, running 59 deterministic checks with a --json output flag and a --live PyPI verification flag.',
+        'Published on npm at v1.2.0, tracked via GitHub stars and referrer analytics, with real traffic driven through LinkedIn.',
+      ],
+      tech: ['Node.js', 'CLI', 'npm', 'Bash', 'GitHub Actions'],
+      highlight: 'Live on npm · 59 tests · v1.2.0',
+      github: 'https://github.com/Alok-Fusion/predeploy_check',
+      npm: 'https://www.npmjs.com/package/predeploy-check',
+      color: 'from-green-500 to-emerald-500',
     },
     {
       title: 'Hawkathon Offroad Segmentation',
@@ -193,7 +212,7 @@ export const portfolioContent = {
       ],
       tech: ['Python', 'PyTorch', 'DeepLabV3+', 'ResNet-50', 'SegFormer'],
       highlight: 'Hawkathon 2026 computer vision submission',
-      github: 'https://github.com/Alok-Fusion',
+      github: 'https://github.com/Alok-Fusion/hawkathon-2026',
       color: 'from-rose-500 to-red-500',
     },
     {
@@ -210,7 +229,7 @@ export const portfolioContent = {
       ],
       tech: ['Java', 'Swing', 'AWT', 'OOP'],
       highlight: 'Open source Java desktop application',
-      github: 'https://github.com/Alok-Fusion',
+      github: 'https://github.com/Alok-Fusion/JavaPad',
       color: 'from-slate-500 to-zinc-500',
     },
   ],
@@ -351,4 +370,4 @@ export const portfolioContent = {
       'I am especially interested in teams where research turns into shipped systems and prototypes are expected to survive production reality.',
     ],
   },
-} as const;
+};

@@ -613,14 +613,6 @@ export default function ResumeTab() {
           </motion.div>
         </Section>
 
-        <Section id="writing" eyebrow="Writing & Thought Leadership" title="Technical Articles" icon={PenLine}>
-          <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid gap-5 lg:grid-cols-2">
-            {articles.map((article) => (
-              <ArticleCard key={article.title} article={article} />
-            ))}
-          </motion.div>
-        </Section>
-
         <Section id="hackathons" eyebrow="Hackathons & Competitions" title="Fast Builds Under Pressure" icon={Trophy}>
           <div className="grid gap-4 md:grid-cols-2">
             {hackathons.map((item, index) => (
@@ -644,6 +636,32 @@ export default function ResumeTab() {
               </motion.div>
             ))}
           </div>
+        </Section>
+
+        <Section id="writing" eyebrow="Writing & Thought Leadership" title="Technical Articles" icon={PenLine}>
+          <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true }} className="grid gap-5 lg:grid-cols-2">
+            {articles.map((article) => (
+              <ArticleCard key={article.title} article={article} />
+            ))}
+          </motion.div>
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center"
+          >
+            <a
+              href="https://medium.com/@alokk9833"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-bold text-slate-200 transition hover:border-indigo-400/60 hover:bg-indigo-500/10 hover:text-white"
+            >
+              <BookOpen className="h-4 w-4 text-teal-300" />
+              Medium Profile
+            </a>
+            <span className="text-sm text-slate-400">Published in AI in Plain English · 3.5M monthly readers</span>
+          </motion.div>
         </Section>
 
         <Section id="contact" eyebrow="Contact" title="Let's Build Something That Matters" icon={Mail}>

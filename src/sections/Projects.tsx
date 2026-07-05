@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { portfolioContent } from '@/data/portfolioContent';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { BarChart3, ExternalLink, Filter, Github, Target } from 'lucide-react';
+import { BarChart3, ExternalLink, Filter, Github, Package, Target } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -143,7 +143,7 @@ export default function Projects() {
             Shipped <span className="text-gradient">Systems</span>
           </h2>
           <p className="max-w-2xl mx-auto text-muted-foreground">
-            Seven projects across published research, GenAI products, RAG APIs, graph ML, computer vision, SaaS, and desktop software.
+            Eight projects across published research, GenAI products, RAG APIs, graph ML, OSS tooling, computer vision, SaaS, and desktop software.
           </p>
         </div>
 
@@ -266,19 +266,41 @@ export default function Projects() {
                         className="w-full hover:bg-indigo-500/10 hover:text-indigo-500 hover:border-indigo-500/50 transition-all duration-300"
                       >
                         <Github className="h-3.5 w-3.5 mr-1.5" />
-                        View Code
+                        GitHub
                       </Button>
                     </a>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-muted-foreground hover:text-indigo-500 px-2 transition-colors"
-                      asChild
-                    >
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`}>
-                        <ExternalLink className="h-3.5 w-3.5" />
+                    {(project as any).demo && (
+                      <a
+                        href={(project as any).demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1"
+                      >
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full hover:bg-emerald-500/10 hover:text-emerald-500 hover:border-emerald-500/50 transition-all duration-300"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5 mr-1.5" />
+                          Live Demo
+                        </Button>
                       </a>
-                    </Button>
+                    )}
+                    {(project as any).npm && (
+                      <a
+                        href={(project as any).npm}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="text-muted-foreground hover:text-red-500 px-2 transition-colors"
+                        >
+                          <Package className="h-4 w-4 text-red-500" />
+                        </Button>
+                      </a>
+                    )}
                   </div>
                 </div>
 

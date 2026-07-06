@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F0F0F"/>
+      <stop offset="100%" stop-color="#1A1A2E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="accentFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.03"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#accentFade)"/>
+
+  <!-- Grid pattern -->
+  <g stroke="#2563EB" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="60" x2="800" y2="60"/><line x1="0" y1="120" x2="800" y2="120"/>
+    <line x1="0" y1="180" x2="800" y2="180"/><line x1="0" y1="240" x2="800" y2="240"/>
+    <line x1="0" y1="300" x2="800" y2="300"/><line x1="0" y1="360" x2="800" y2="360"/>
+  </g>
+
+  <!-- Orchestrator Node (top center) -->
+  <rect x="330" y="40" width="140" height="38" rx="8" fill="#2563EB" fill-opacity="0.2" stroke="#2563EB" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="400" y="64" text-anchor="middle" fill="#93C5FD" font-size="12" font-weight="700">ORCHESTRATOR</text>
+
+  <!-- Arrows from Orchestrator to Agents -->
+  <g stroke="#4F46E5" stroke-opacity="0.4" stroke-width="1.5">
+    <line x1="350" y1="78" x2="145" y2="120"/>
+    <line x1="375" y1="78" x2="305" y2="120"/>
+    <line x1="425" y1="78" x2="495" y2="120"/>
+    <line x1="450" y1="78" x2="655" y2="120"/>
+  </g>
+  <!-- Arrowheads -->
+  <g fill="#4F46E5" fill-opacity="0.5">
+    <polygon points="145,120 150,112 140,114"/>
+    <polygon points="305,120 310,112 300,114"/>
+    <polygon points="495,120 500,112 490,114"/>
+    <polygon points="655,120 660,112 650,114"/>
+  </g>
+
+  <!-- Agent Boxes -->
+  <rect x="70" y="120" width="150" height="42" rx="8" fill="#1E293B" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.2"/>
+  <text x="145" y="146" text-anchor="middle" fill="#BFDBFE" font-size="11" font-weight="600">Agent 1 · Risk Audit</text>
+
+  <rect x="230" y="120" width="150" height="42" rx="8" fill="#1E293B" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.2"/>
+  <text x="305" y="146" text-anchor="middle" fill="#BFDBFE" font-size="11" font-weight="600">Agent 2 · Anomaly</text>
+
+  <rect x="420" y="120" width="150" height="42" rx="8" fill="#1E293B" stroke="#4F46E5" stroke-opacity="0.4" stroke-width="1.2"/>
+  <text x="495" y="146" text-anchor="middle" fill="#C7D2FE" font-size="11" font-weight="600">Agent 3 · RAG Docs</text>
+
+  <rect x="580" y="120" width="150" height="42" rx="8" fill="#1E293B" stroke="#4F46E5" stroke-opacity="0.4" stroke-width="1.2"/>
+  <text x="655" y="146" text-anchor="middle" fill="#C7D2FE" font-size="11" font-weight="600">Agent 4 · Reasoning</text>
+
+  <!-- Arrows from Agents to Outputs -->
+  <g stroke="#4F46E5" stroke-opacity="0.3" stroke-width="1.5">
+    <line x1="145" y1="162" x2="220" y2="210"/>
+    <line x1="305" y1="162" x2="220" y2="210"/>
+    <line x1="305" y1="162" x2="400" y2="210"/>
+    <line x1="495" y1="162" x2="400" y2="210"/>
+    <line x1="495" y1="162" x2="580" y2="210"/>
+    <line x1="655" y1="162" x2="580" y2="210"/>
+  </g>
+
+  <!-- Output Nodes -->
+  <rect x="150" y="210" width="140" height="36" rx="18" fill="#2563EB" fill-opacity="0.15" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.2"/>
+  <text x="220" y="233" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="700">Risk Score</text>
+
+  <rect x="330" y="210" width="140" height="36" rx="18" fill="#4F46E5" fill-opacity="0.15" stroke="#4F46E5" stroke-opacity="0.4" stroke-width="1.2"/>
+  <text x="400" y="233" text-anchor="middle" fill="#A5B4FC" font-size="11" font-weight="700">Anomaly Flag</text>
+
+  <rect x="510" y="210" width="140" height="36" rx="18" fill="#2563EB" fill-opacity="0.15" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.2"/>
+  <text x="580" y="233" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="700">Recommendation</text>
+
+  <!-- Data flow dots animation -->
+  <circle r="3" fill="#60A5FA" opacity="0.8">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M400,78 L305,120"/>
+    <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="3" fill="#818CF8" opacity="0.8">
+    <animateMotion dur="2.5s" repeatCount="indefinite" path="M400,78 L495,120"/>
+    <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Title -->
+  <text x="400" y="310" text-anchor="middle" fill="white" font-size="38" font-weight="bold" letter-spacing="2">NIRNAY</text>
+  <text x="400" y="338" text-anchor="middle" fill="#9CA3AF" font-size="14" letter-spacing="0.5">Agentic financial decision intelligence</text>
+
+  <!-- Tech pills -->
+  <g transform="translate(400, 380)" text-anchor="middle">
+    <rect x="-230" y="-14" width="93" height="26" rx="13" fill="#2563EB" fill-opacity="0.15" stroke="#2563EB" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="-183" y="4" fill="#60A5FA" font-size="11" font-weight="600" text-anchor="middle">LangChain</text>
+    <rect x="-125" y="-14" width="97" height="26" rx="13" fill="#2563EB" fill-opacity="0.15" stroke="#2563EB" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="-76" y="4" fill="#60A5FA" font-size="11" font-weight="600" text-anchor="middle">Gemini API</text>
+    <rect x="-16" y="-14" width="58" height="26" rx="13" fill="#4F46E5" fill-opacity="0.15" stroke="#4F46E5" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="13" y="4" fill="#818CF8" font-size="11" font-weight="600" text-anchor="middle">RAG</text>
+    <rect x="54" y="-14" width="145" height="26" rx="13" fill="#4F46E5" fill-opacity="0.15" stroke="#4F46E5" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="126" y="4" fill="#818CF8" font-size="11" font-weight="600" text-anchor="middle">Agentic Pipelines</text>
+  </g>
+
+  <!-- Bottom gradient line -->
+  <rect x="150" y="430" width="500" height="2" rx="1" fill="url(#accent)" opacity="0.4"/>
+</svg>

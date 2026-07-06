@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F0F0F"/>
+      <stop offset="100%" stop-color="#1A1A2E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <linearGradient id="accentFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#accentFade)"/>
+
+  <!-- Dashboard wireframe -->
+  <!-- Top bar -->
+  <rect x="130" y="35" width="540" height="30" rx="4" fill="#1E1E2E" stroke="#F97316" stroke-opacity="0.2" stroke-width="1"/>
+  <circle cx="152" cy="50" r="5" fill="#EF4444" opacity="0.5"/>
+  <circle cx="168" cy="50" r="5" fill="#F97316" opacity="0.5"/>
+  <circle cx="184" cy="50" r="5" fill="#22C55E" opacity="0.5"/>
+  <rect x="550" y="42" width="50" height="16" rx="4" fill="#F97316" fill-opacity="0.15"/>
+  <text x="575" y="54" text-anchor="middle" fill="#F97316" font-size="9" font-weight="700">Eluno</text>
+
+  <!-- AI Badge (top right) -->
+  <rect x="608" y="39" width="50" height="22" rx="11" fill="#EF4444" fill-opacity="0.2" stroke="#EF4444" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="633" y="54" text-anchor="middle" fill="#FCA5A5" font-size="10" font-weight="700">⚡ AI</text>
+
+  <!-- Left sidebar -->
+  <rect x="130" y="70" width="100" height="185" rx="4" fill="#1E1E2E" stroke="#F97316" stroke-opacity="0.12" stroke-width="1"/>
+  <rect x="145" y="85" width="70" height="8" rx="4" fill="#F97316" fill-opacity="0.2"/>
+  <rect x="145" y="102" width="60" height="6" rx="3" fill="#F97316" fill-opacity="0.1"/>
+  <rect x="145" y="116" width="65" height="6" rx="3" fill="#F97316" fill-opacity="0.08"/>
+  <rect x="145" y="130" width="55" height="6" rx="3" fill="#F97316" fill-opacity="0.08"/>
+  <rect x="145" y="148" width="70" height="8" rx="4" fill="#EF4444" fill-opacity="0.15"/>
+  <rect x="145" y="165" width="60" height="6" rx="3" fill="#EF4444" fill-opacity="0.08"/>
+  <rect x="145" y="179" width="50" height="6" rx="3" fill="#EF4444" fill-opacity="0.08"/>
+
+  <!-- Metric cards -->
+  <rect x="245" y="70" width="133" height="62" rx="6" fill="#1E1E2E" stroke="#F97316" stroke-opacity="0.25" stroke-width="1.2"/>
+  <text x="311" y="92" text-anchor="middle" fill="#FDBA74" font-size="10" font-weight="600">Total Orders</text>
+  <text x="311" y="118" text-anchor="middle" fill="white" font-size="22" font-weight="bold">1,247</text>
+
+  <rect x="390" y="70" width="133" height="62" rx="6" fill="#1E1E2E" stroke="#EF4444" stroke-opacity="0.25" stroke-width="1.2"/>
+  <text x="456" y="92" text-anchor="middle" fill="#FCA5A5" font-size="10" font-weight="600">At Risk</text>
+  <text x="456" y="118" text-anchor="middle" fill="#EF4444" font-size="22" font-weight="bold">23</text>
+
+  <rect x="535" y="70" width="133" height="62" rx="6" fill="#1E1E2E" stroke="#F97316" stroke-opacity="0.25" stroke-width="1.2"/>
+  <text x="601" y="92" text-anchor="middle" fill="#FDBA74" font-size="10" font-weight="600">Avg TAT</text>
+  <text x="601" y="118" text-anchor="middle" fill="white" font-size="22" font-weight="bold">3.2d</text>
+
+  <!-- Bar chart area -->
+  <rect x="245" y="142" width="423" height="113" rx="6" fill="#1E1E2E" stroke="#F97316" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Bar chart bars -->
+  <rect x="275" y="193" width="32" height="48" rx="3" fill="url(#barGrad)" opacity="0.7"/>
+  <rect x="325" y="175" width="32" height="66" rx="3" fill="url(#barGrad)" opacity="0.8"/>
+  <rect x="375" y="155" width="32" height="86" rx="3" fill="url(#barGrad)" opacity="0.9"/>
+  <rect x="425" y="170" width="32" height="71" rx="3" fill="url(#barGrad)" opacity="0.75"/>
+  <rect x="475" y="185" width="32" height="56" rx="3" fill="url(#barGrad)" opacity="0.65"/>
+  <rect x="525" y="162" width="32" height="79" rx="3" fill="url(#barGrad)" opacity="0.85"/>
+  <rect x="575" y="195" width="32" height="46" rx="3" fill="url(#barGrad)" opacity="0.6"/>
+  <rect x="625" y="178" width="32" height="63" rx="3" fill="url(#barGrad)" opacity="0.7"/>
+
+  <!-- Chart baseline -->
+  <line x1="265" y1="241" x2="660" y2="241" stroke="#F97316" stroke-opacity="0.15" stroke-width="1"/>
+
+  <!-- Title -->
+  <text x="400" y="310" text-anchor="middle" fill="white" font-size="30" font-weight="bold" letter-spacing="0.5">Eluno Order Intelligence</text>
+  <text x="400" y="338" text-anchor="middle" fill="#9CA3AF" font-size="14" letter-spacing="0.5">AI-augmented order management · TAT prediction</text>
+
+  <!-- Tech pills -->
+  <g transform="translate(400, 385)" text-anchor="middle">
+    <rect x="-215" y="-14" width="68" height="26" rx="13" fill="#F97316" fill-opacity="0.15" stroke="#F97316" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="-181" y="4" fill="#FDBA74" font-size="11" font-weight="600" text-anchor="middle">React</text>
+    <rect x="-135" y="-14" width="80" height="26" rx="13" fill="#F97316" fill-opacity="0.15" stroke="#F97316" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="-95" y="4" fill="#FDBA74" font-size="11" font-weight="600" text-anchor="middle">Node.js</text>
+    <rect x="-43" y="-14" width="90" height="26" rx="13" fill="#EF4444" fill-opacity="0.15" stroke="#EF4444" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="2" y="4" fill="#FCA5A5" font-size="11" font-weight="600" text-anchor="middle">MongoDB</text>
+    <rect x="59" y="-14" width="97" height="26" rx="13" fill="#EF4444" fill-opacity="0.15" stroke="#EF4444" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="107" y="4" fill="#FCA5A5" font-size="11" font-weight="600" text-anchor="middle">Gemini API</text>
+  </g>
+
+  <!-- Bottom gradient line -->
+  <rect x="150" y="430" width="500" height="2" rx="1" fill="url(#accent)" opacity="0.4"/>
+</svg>

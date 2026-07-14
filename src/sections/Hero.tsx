@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button';
 import { portfolioContent } from '@/data/portfolioContent';
 import gsap from 'gsap';
 import { ArrowDown, BookOpenText, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 
 // Lazy load the 3D scene to prevent blocking initial render
 const Hero3DScene = lazy(() => import('@/components/Hero3DScene'));
@@ -15,9 +15,54 @@ const floatingClassNames = [
   'absolute bottom-[35%] right-[10%] bg-cyan-500/10 border-cyan-500/20 text-cyan-400',
 ];
 
+function useCountUp(target: string, duration = 1500) {
+  const [display, setDisplay] = useState('0');
+  const hasAnimated = useRef(false);
+
+  useEffect(() => {
+    if (hasAnimated.current) return;
+    hasAnimated.current = true;
+
+    const isPercent = target.endsWith('%');
+    const hasPlus = target.includes('+');
+    const numStr = target.replace(/[%+]/g, '');
+    const numVal = parseFloat(numStr);
+    const isFloat = numStr.includes('.');
+    const steps = 40;
+    const stepTime = duration / steps;
+    let step = 0;
+
+    const interval = setInterval(() => {
+      step++;
+      const progress = step / steps;
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = numVal * eased;
+      let formatted = isFloat ? current.toFixed(numStr.split('.')[1]?.length || 1) : Math.round(current).toString();
+      if (isPercent) formatted += '%';
+      if (hasPlus) formatted += '+';
+      setDisplay(formatted);
+      if (step >= steps) clearInterval(interval);
+    }, stepTime);
+
+    return () => clearInterval(interval);
+  }, [target, duration]);
+
+  return display;
+}
+
+function StatItem({ value, label }: { value: string; label: string }) {
+  const display = useCountUp(value);
+  return (
+    <div className="text-center">
+      <p className="text-2xl sm:text-3xl font-bold text-gradient">{display}</p>
+      <p className="text-xs sm:text-sm text-muted-foreground mt-1">{label}</p>
+    </div>
+  );
+}
+
 export default function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
-  const greetingRef = useRef<HTMLParagraphElement>(null);
+  const greetingRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLHeadingElement>(null);
   const roleRef = useRef<HTMLParagraphElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
@@ -25,6 +70,16 @@ export default function Hero() {
   const socialsRef = useRef<HTMLDivElement>(null);
   const techStackRef = useRef<HTMLDivElement>(null);
   const floatingRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  // Typewriter role cycling
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % hero.roles.length);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -71,6 +126,16 @@ export default function Hero() {
         { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
         '-=0.4'
       );
+
+      // Stats row
+      if (statsRef.current) {
+        tl.fromTo(
+          statsRef.current,
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' },
+          '-=0.3'
+        );
+      }
 
       // CTA buttons - scale up with bounce
       tl.fromTo(
@@ -197,13 +262,14 @@ export default function Hero() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center">
-          {/* Greeting */}
-          <p
+          {/* Badge */}
+          <div
             ref={greetingRef}
-            className="text-sm md:text-base font-medium text-indigo-500 tracking-widest uppercase mb-4"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium mb-6"
           >
-            {profile.name}
-          </p>
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            {hero.badge}
+          </div>
 
           {/* Name */}
           <h1
@@ -214,24 +280,34 @@ export default function Hero() {
             <span className="text-gradient">{nameChars}</span>
           </h1>
 
-          {/* Role */}
+          {/* Role — Typewriter */}
           <p
             ref={roleRef}
-            className="text-xl sm:text-2xl md:text-3xl font-semibold text-foreground mb-6"
+            className="text-xl sm:text-2xl md:text-3xl font-semibold text-foreground mb-6 h-10"
           >
-            NLP & ML Engineer <span className="text-indigo-500 relative">
-              Published Researcher
+            <span className="text-indigo-500 relative transition-all duration-500">
+              {hero.roles[roleIndex]}
               <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500" />
             </span>
           </p>
 
-          {/* Description */}
+          {/* Tagline */}
           <p
             ref={descRef}
             className="max-w-2xl mx-auto text-base md:text-lg text-muted-foreground mb-8 leading-relaxed"
           >
-            {hero.bio.join(' ')}
+            {hero.tagline}
           </p>
+
+          {/* Stats Row */}
+          <div
+            ref={statsRef}
+            className="flex items-center justify-center gap-6 sm:gap-10 mb-10 py-4 px-6 rounded-2xl bg-secondary/30 border border-border/50 max-w-2xl mx-auto"
+          >
+            {hero.stats.map((stat, i) => (
+              <StatItem key={i} value={stat.value} label={stat.label} />
+            ))}
+          </div>
 
           {/* CTA Buttons */}
           <div ref={ctaRef} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
@@ -240,15 +316,15 @@ export default function Hero() {
               onClick={scrollToProjects}
               className="bg-indigo-500 hover:bg-indigo-600 text-white px-8 py-6 text-base font-semibold rounded-full glow-indigo transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-indigo-500/30"
             >
-              View My Work
+              View Projects
               <ArrowDown className="ml-2 h-5 w-5 animate-bounce" />
             </Button>
-            <a
-              href={`mailto:${profile.email}`}
+            <button
+              onClick={() => window.print()}
               className="px-8 py-3 text-base font-semibold text-foreground border-2 border-border hover:border-indigo-500 rounded-full transition-all duration-300 hover:text-indigo-500 hover:scale-105"
             >
-              Get In Touch
-            </a>
+              Download Resume
+            </button>
           </div>
 
           {/* Social Links */}

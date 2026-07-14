@@ -21,11 +21,27 @@ export default function About() {
               {about.eyebrow}
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
-              {about.title.split('Product')[0]}<span className="text-gradient">Product Shipping.</span>
+              {about.title}
             </h2>
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-              {about.body}
-            </p>
+            <div className="space-y-4">
+              {about.body.map((paragraph, index) => (
+                <p key={index} className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+
+            {/* Quick Facts */}
+            <div className="flex flex-wrap gap-2 mt-6">
+              {about.quickFacts.map((fact) => (
+                <span
+                  key={fact}
+                  className="px-3 py-1.5 text-xs font-medium bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20"
+                >
+                  {fact}
+                </span>
+              ))}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4">

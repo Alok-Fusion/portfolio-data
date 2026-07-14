@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#1a1a2e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#bg)"/>
+
+  <!-- Subtle diagonal lines -->
+  <g opacity="0.025">
+    <line x1="0" y1="0" x2="800" y2="450" stroke="#fff" stroke-width="0.5"/>
+    <line x1="100" y1="0" x2="800" y2="400" stroke="#fff" stroke-width="0.5"/>
+    <line x1="200" y1="0" x2="800" y2="350" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="100" x2="700" y2="450" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="200" x2="550" y2="450" stroke="#fff" stroke-width="0.5"/>
+  </g>
+
+  <!-- Title -->
+  <text x="40" y="50" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#ffffff">FlexCRM</text>
+  <!-- Tagline -->
+  <text x="40" y="75" font-family="Arial, sans-serif" font-size="14" fill="#9ca3af">AI CSV import · multi-LLM · 4 providers</text>
+
+  <!-- Live badge -->
+  <rect x="700" y="18" width="80" height="30" rx="6" fill="#10B981" opacity="0.85"/>
+  <text x="740" y="38" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">LIVE</text>
+
+  <!-- ===== PIPELINE FLOW (top to bottom, centered) ===== -->
+  <!-- Pipeline center X = 300 -->
+
+  <!-- STEP 1: CSV Upload -->
+  <rect x="200" y="100" width="200" height="56" rx="8" fill="#1e1e3a" stroke="#10B981" stroke-width="1.5"/>
+  <!-- Table grid icon -->
+  <g transform="translate(215, 112)">
+    <line x1="0" y1="0" x2="30" y2="0" stroke="#34d399" stroke-width="1" opacity="0.6"/>
+    <line x1="0" y1="8" x2="30" y2="8" stroke="#34d399" stroke-width="1" opacity="0.6"/>
+    <line x1="0" y1="16" x2="30" y2="16" stroke="#34d399" stroke-width="1" opacity="0.6"/>
+    <line x1="0" y1="24" x2="30" y2="24" stroke="#34d399" stroke-width="1" opacity="0.6"/>
+    <line x1="10" y1="0" x2="10" y2="24" stroke="#34d399" stroke-width="1" opacity="0.4"/>
+    <line x1="20" y1="0" x2="20" y2="24" stroke="#34d399" stroke-width="1" opacity="0.4"/>
+  </g>
+  <text x="310" y="125" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#6ee7b7" text-anchor="middle">CSV Upload</text>
+  <text x="310" y="142" font-family="Arial, sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">Messy headers, dirty values</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="300" y1="156" x2="300" y2="178" stroke="#10B981" stroke-width="1.5" opacity="0.5"/>
+  <polygon points="296,178 300,186 304,178" fill="#10B981" opacity="0.6"/>
+
+  <!-- STEP 2: LLM Router -->
+  <rect x="200" y="190" width="200" height="65" rx="8" fill="#1e1e3a" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="300" y="212" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#5eead4" text-anchor="middle">LLM Router</text>
+  <!-- 4 provider circles -->
+  <circle cx="250" cy="238" r="10" fill="#4285F4" opacity="0.7"/>
+  <text x="250" y="241" font-family="Arial, sans-serif" font-size="6" fill="#fff" text-anchor="middle">Gem</text>
+  <circle cx="280" cy="238" r="10" fill="#10a37f" opacity="0.7"/>
+  <text x="280" y="241" font-family="Arial, sans-serif" font-size="6" fill="#fff" text-anchor="middle">OAI</text>
+  <circle cx="310" cy="238" r="10" fill="#D97706" opacity="0.7"/>
+  <text x="310" y="241" font-family="Arial, sans-serif" font-size="6" fill="#fff" text-anchor="middle">Ant</text>
+  <circle cx="340" cy="238" r="10" fill="#F97316" opacity="0.7"/>
+  <text x="340" y="241" font-family="Arial, sans-serif" font-size="6" fill="#fff" text-anchor="middle">Groq</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="300" y1="255" x2="300" y2="275" stroke="#14B8A6" stroke-width="1.5" opacity="0.5"/>
+  <polygon points="296,275 300,283 304,275" fill="#14B8A6" opacity="0.6"/>
+
+  <!-- STEP 3: Batch Processor -->
+  <rect x="200" y="287" width="200" height="50" rx="8" fill="#1e1e3a" stroke="#0d9488" stroke-width="1.5"/>
+  <text x="300" y="306" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2dd4bf" text-anchor="middle">Batch Processor</text>
+  <!-- Progress bar -->
+  <rect x="225" y="315" width="150" height="10" rx="5" fill="#1a2332"/>
+  <rect x="225" y="315" width="110" height="10" rx="5" fill="url(#accent)" opacity="0.7"/>
+  <text x="340" y="323" font-family="Arial, sans-serif" font-size="7" fill="#6b7280">73%</text>
+
+  <!-- Arrow 3→4 -->
+  <line x1="300" y1="337" x2="300" y2="355" stroke="#0d9488" stroke-width="1.5" opacity="0.5"/>
+  <polygon points="296,355 300,363 304,355" fill="#0d9488" opacity="0.6"/>
+
+  <!-- STEP 4: CRM Dashboard -->
+  <rect x="200" y="367" width="200" height="55" rx="8" fill="#1e1e3a" stroke="#059669" stroke-width="1.5"/>
+  <text x="300" y="386" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#34d399" text-anchor="middle">CRM Dashboard</text>
+  <!-- 3 metric cards -->
+  <rect x="218" y="393" width="52" height="22" rx="4" fill="#064e3b" opacity="0.5" stroke="#10B981" stroke-width="0.5"/>
+  <text x="244" y="404" font-family="Arial, sans-serif" font-size="7" fill="#6ee7b7" text-anchor="middle">1,247</text>
+  <text x="244" y="412" font-family="Arial, sans-serif" font-size="5" fill="#6b7280" text-anchor="middle">Contacts</text>
+
+  <rect x="275" y="393" width="52" height="22" rx="4" fill="#064e3b" opacity="0.5" stroke="#14B8A6" stroke-width="0.5"/>
+  <text x="301" y="404" font-family="Arial, sans-serif" font-size="7" fill="#5eead4" text-anchor="middle">98.2%</text>
+  <text x="301" y="412" font-family="Arial, sans-serif" font-size="5" fill="#6b7280" text-anchor="middle">Mapped</text>
+
+  <rect x="332" y="393" width="52" height="22" rx="4" fill="#064e3b" opacity="0.5" stroke="#0d9488" stroke-width="0.5"/>
+  <text x="358" y="404" font-family="Arial, sans-serif" font-size="7" fill="#2dd4bf" text-anchor="middle">3 errs</text>
+  <text x="358" y="412" font-family="Arial, sans-serif" font-size="5" fill="#6b7280" text-anchor="middle">Flagged</text>
+
+  <!-- ===== RATE LIMIT SELF-HEALING (right side) ===== -->
+  <rect x="480" y="170" width="180" height="200" rx="10" fill="#1e1e3a" stroke="#14B8A6" stroke-width="0.8" opacity="0.4"/>
+  <text x="570" y="195" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#5eead4" text-anchor="middle">Rate Limit</text>
+  <text x="570" y="210" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#5eead4" text-anchor="middle">Self-Healing</text>
+
+  <!-- Retry arrow icon (circular) -->
+  <g transform="translate(570, 270)">
+    <circle cx="0" cy="0" r="25" fill="none" stroke="#10B981" stroke-width="1.5" stroke-dasharray="120 40" opacity="0.5"/>
+    <polygon points="20,-12 25,-5 17,-5" fill="#10B981" opacity="0.6"/>
+  </g>
+
+  <text x="570" y="315" font-family="Arial, sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">Auto-retry on 429</text>
+  <text x="570" y="330" font-family="Arial, sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">Exponential backoff</text>
+  <text x="570" y="345" font-family="Arial, sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">Batch chunking</text>
+  <text x="570" y="360" font-family="Arial, sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">Provider fallback</text>
+
+  <!-- Deployment info -->
+  <rect x="480" y="380" width="180" height="40" rx="8" fill="#1e1e3a" stroke="#059669" stroke-width="0.6" opacity="0.4"/>
+  <text x="570" y="398" font-family="Arial, sans-serif" font-size="9" fill="#34d399" text-anchor="middle">Deployed on</text>
+  <text x="570" y="412" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#6ee7b7" text-anchor="middle">Vercel + Render</text>
+
+  <!-- Architecture info -->
+  <rect x="680" y="170" width="100" height="90" rx="8" fill="#1e1e3a" stroke="#10B981" stroke-width="0.6" opacity="0.3"/>
+  <text x="730" y="192" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#34d399" text-anchor="middle">Monorepo</text>
+  <text x="730" y="212" font-family="Arial, sans-serif" font-size="8" fill="#6b7280" text-anchor="middle">Next.js</text>
+  <text x="730" y="226" font-family="Arial, sans-serif" font-size="8" fill="#6b7280" text-anchor="middle">Node/Express</text>
+  <text x="730" y="240" font-family="Arial, sans-serif" font-size="8" fill="#6b7280" text-anchor="middle">MongoDB</text>
+
+  <!-- ===== TECH PILLS ===== -->
+  <rect x="40" y="412" width="58" height="24" rx="12" fill="#10B981" opacity="0.2" stroke="#10B981" stroke-width="0.8"/>
+  <text x="69" y="428" font-family="Arial, sans-serif" font-size="10" fill="#34d399" text-anchor="middle">Next.js</text>
+
+  <rect x="108" y="412" width="48" height="24" rx="12" fill="#14B8A6" opacity="0.2" stroke="#14B8A6" stroke-width="0.8"/>
+  <text x="132" y="428" font-family="Arial, sans-serif" font-size="10" fill="#5eead4" text-anchor="middle">Groq</text>
+
+  <rect x="166" y="412" width="60" height="24" rx="12" fill="#0d9488" opacity="0.2" stroke="#0d9488" stroke-width="0.8"/>
+  <text x="196" y="428" font-family="Arial, sans-serif" font-size="10" fill="#2dd4bf" text-anchor="middle">Gemini</text>
+
+  <rect x="236" y="412" width="60" height="24" rx="12" fill="#059669" opacity="0.2" stroke="#059669" stroke-width="0.8"/>
+  <text x="266" y="428" font-family="Arial, sans-serif" font-size="10" fill="#6ee7b7" text-anchor="middle">OpenAI</text>
+
+  <rect x="306" y="412" width="72" height="24" rx="12" fill="#047857" opacity="0.2" stroke="#047857" stroke-width="0.8"/>
+  <text x="342" y="428" font-family="Arial, sans-serif" font-size="10" fill="#34d399" text-anchor="middle">Anthropic</text>
+
+  <!-- Bottom accent line -->
+  <rect x="0" y="446" width="800" height="4" fill="url(#accent)"/>
+</svg>

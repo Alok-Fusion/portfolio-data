@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0F0F0F"/>
-      <stop offset="100%" stop-color="#1A1A2E"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#1a1a2e"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#2563EB"/>
       <stop offset="100%" stop-color="#4F46E5"/>
     </linearGradient>
-    <linearGradient id="accentFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.03"/>
+    <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.6"/>
     </linearGradient>
     <filter id="glow">
       <feGaussianBlur stdDeviation="3" result="blur"/>
@@ -20,93 +20,144 @@
 
   <!-- Background -->
   <rect width="800" height="450" fill="url(#bg)"/>
-  <rect width="800" height="450" fill="url(#accentFade)"/>
 
-  <!-- Grid pattern -->
-  <g stroke="#2563EB" stroke-opacity="0.05" stroke-width="1">
-    <line x1="0" y1="60" x2="800" y2="60"/><line x1="0" y1="120" x2="800" y2="120"/>
-    <line x1="0" y1="180" x2="800" y2="180"/><line x1="0" y1="240" x2="800" y2="240"/>
-    <line x1="0" y1="300" x2="800" y2="300"/><line x1="0" y1="360" x2="800" y2="360"/>
+  <!-- Subtle grid pattern -->
+  <g opacity="0.04">
+    <line x1="0" y1="50" x2="800" y2="50" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="100" x2="800" y2="100" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="150" x2="800" y2="150" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="200" x2="800" y2="200" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="250" x2="800" y2="250" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="300" x2="800" y2="300" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="350" x2="800" y2="350" stroke="#fff" stroke-width="0.5"/>
+    <line x1="0" y1="400" x2="800" y2="400" stroke="#fff" stroke-width="0.5"/>
+    <line x1="100" y1="0" x2="100" y2="450" stroke="#fff" stroke-width="0.5"/>
+    <line x1="200" y1="0" x2="200" y2="450" stroke="#fff" stroke-width="0.5"/>
+    <line x1="300" y1="0" x2="300" y2="450" stroke="#fff" stroke-width="0.5"/>
+    <line x1="400" y1="0" x2="400" y2="450" stroke="#fff" stroke-width="0.5"/>
+    <line x1="500" y1="0" x2="500" y2="450" stroke="#fff" stroke-width="0.5"/>
+    <line x1="600" y1="0" x2="600" y2="450" stroke="#fff" stroke-width="0.5"/>
+    <line x1="700" y1="0" x2="700" y2="450" stroke="#fff" stroke-width="0.5"/>
   </g>
-
-  <!-- Orchestrator Node (top center) -->
-  <rect x="330" y="40" width="140" height="38" rx="8" fill="#2563EB" fill-opacity="0.2" stroke="#2563EB" stroke-opacity="0.5" stroke-width="1.5"/>
-  <text x="400" y="64" text-anchor="middle" fill="#93C5FD" font-size="12" font-weight="700">ORCHESTRATOR</text>
-
-  <!-- Arrows from Orchestrator to Agents -->
-  <g stroke="#4F46E5" stroke-opacity="0.4" stroke-width="1.5">
-    <line x1="350" y1="78" x2="145" y2="120"/>
-    <line x1="375" y1="78" x2="305" y2="120"/>
-    <line x1="425" y1="78" x2="495" y2="120"/>
-    <line x1="450" y1="78" x2="655" y2="120"/>
-  </g>
-  <!-- Arrowheads -->
-  <g fill="#4F46E5" fill-opacity="0.5">
-    <polygon points="145,120 150,112 140,114"/>
-    <polygon points="305,120 310,112 300,114"/>
-    <polygon points="495,120 500,112 490,114"/>
-    <polygon points="655,120 660,112 650,114"/>
-  </g>
-
-  <!-- Agent Boxes -->
-  <rect x="70" y="120" width="150" height="42" rx="8" fill="#1E293B" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.2"/>
-  <text x="145" y="146" text-anchor="middle" fill="#BFDBFE" font-size="11" font-weight="600">Agent 1 · Risk Audit</text>
-
-  <rect x="230" y="120" width="150" height="42" rx="8" fill="#1E293B" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.2"/>
-  <text x="305" y="146" text-anchor="middle" fill="#BFDBFE" font-size="11" font-weight="600">Agent 2 · Anomaly</text>
-
-  <rect x="420" y="120" width="150" height="42" rx="8" fill="#1E293B" stroke="#4F46E5" stroke-opacity="0.4" stroke-width="1.2"/>
-  <text x="495" y="146" text-anchor="middle" fill="#C7D2FE" font-size="11" font-weight="600">Agent 3 · RAG Docs</text>
-
-  <rect x="580" y="120" width="150" height="42" rx="8" fill="#1E293B" stroke="#4F46E5" stroke-opacity="0.4" stroke-width="1.2"/>
-  <text x="655" y="146" text-anchor="middle" fill="#C7D2FE" font-size="11" font-weight="600">Agent 4 · Reasoning</text>
-
-  <!-- Arrows from Agents to Outputs -->
-  <g stroke="#4F46E5" stroke-opacity="0.3" stroke-width="1.5">
-    <line x1="145" y1="162" x2="220" y2="210"/>
-    <line x1="305" y1="162" x2="220" y2="210"/>
-    <line x1="305" y1="162" x2="400" y2="210"/>
-    <line x1="495" y1="162" x2="400" y2="210"/>
-    <line x1="495" y1="162" x2="580" y2="210"/>
-    <line x1="655" y1="162" x2="580" y2="210"/>
-  </g>
-
-  <!-- Output Nodes -->
-  <rect x="150" y="210" width="140" height="36" rx="18" fill="#2563EB" fill-opacity="0.15" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.2"/>
-  <text x="220" y="233" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="700">Risk Score</text>
-
-  <rect x="330" y="210" width="140" height="36" rx="18" fill="#4F46E5" fill-opacity="0.15" stroke="#4F46E5" stroke-opacity="0.4" stroke-width="1.2"/>
-  <text x="400" y="233" text-anchor="middle" fill="#A5B4FC" font-size="11" font-weight="700">Anomaly Flag</text>
-
-  <rect x="510" y="210" width="140" height="36" rx="18" fill="#2563EB" fill-opacity="0.15" stroke="#2563EB" stroke-opacity="0.4" stroke-width="1.2"/>
-  <text x="580" y="233" text-anchor="middle" fill="#93C5FD" font-size="11" font-weight="700">Recommendation</text>
-
-  <!-- Data flow dots animation -->
-  <circle r="3" fill="#60A5FA" opacity="0.8">
-    <animateMotion dur="2s" repeatCount="indefinite" path="M400,78 L305,120"/>
-    <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <circle r="3" fill="#818CF8" opacity="0.8">
-    <animateMotion dur="2.5s" repeatCount="indefinite" path="M400,78 L495,120"/>
-    <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2.5s" repeatCount="indefinite"/>
-  </circle>
 
   <!-- Title -->
-  <text x="400" y="310" text-anchor="middle" fill="white" font-size="38" font-weight="bold" letter-spacing="2">NIRNAY</text>
-  <text x="400" y="338" text-anchor="middle" fill="#9CA3AF" font-size="14" letter-spacing="0.5">Agentic financial decision intelligence</text>
+  <text x="40" y="50" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="#ffffff">NIRNAY</text>
+  <!-- Tagline -->
+  <text x="40" y="75" font-family="Arial, sans-serif" font-size="14" fill="#9ca3af">5-agent LangGraph · neo-banking · SHAP explainability</text>
 
-  <!-- Tech pills -->
-  <g transform="translate(400, 380)" text-anchor="middle">
-    <rect x="-230" y="-14" width="93" height="26" rx="13" fill="#2563EB" fill-opacity="0.15" stroke="#2563EB" stroke-opacity="0.3" stroke-width="1"/>
-    <text x="-183" y="4" fill="#60A5FA" font-size="11" font-weight="600" text-anchor="middle">LangChain</text>
-    <rect x="-125" y="-14" width="97" height="26" rx="13" fill="#2563EB" fill-opacity="0.15" stroke="#2563EB" stroke-opacity="0.3" stroke-width="1"/>
-    <text x="-76" y="4" fill="#60A5FA" font-size="11" font-weight="600" text-anchor="middle">Gemini API</text>
-    <rect x="-16" y="-14" width="58" height="26" rx="13" fill="#4F46E5" fill-opacity="0.15" stroke="#4F46E5" stroke-opacity="0.3" stroke-width="1"/>
-    <text x="13" y="4" fill="#818CF8" font-size="11" font-weight="600" text-anchor="middle">RAG</text>
-    <rect x="54" y="-14" width="145" height="26" rx="13" fill="#4F46E5" fill-opacity="0.15" stroke="#4F46E5" stroke-opacity="0.3" stroke-width="1"/>
-    <text x="126" y="4" fill="#818CF8" font-size="11" font-weight="600" text-anchor="middle">Agentic Pipelines</text>
-  </g>
+  <!-- SBI Hackathon 2026 badge -->
+  <rect x="630" y="18" width="150" height="30" rx="6" fill="#2563EB" opacity="0.85"/>
+  <text x="705" y="38" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">SBI Hackathon 2026</text>
 
-  <!-- Bottom gradient line -->
-  <rect x="150" y="430" width="500" height="2" rx="1" fill="url(#accent)" opacity="0.4"/>
+  <!-- ===== 5-NODE AGENT PENTAGON NETWORK ===== -->
+  <!-- Center: Orchestrator hub -->
+  <circle cx="280" cy="220" r="28" fill="#1e1e3a" stroke="url(#accent)" stroke-width="2" filter="url(#glow)"/>
+  <text x="280" y="217" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#a5b4fc" text-anchor="middle">Orchestr-</text>
+  <text x="280" y="229" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#a5b4fc" text-anchor="middle">ator</text>
+
+  <!-- Pentagon nodes (5 agents) -->
+  <!-- Node 1: Context (top) -->
+  <circle cx="280" cy="120" r="22" fill="#1e1e3a" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="280" y="124" font-family="Arial, sans-serif" font-size="9" fill="#93c5fd" text-anchor="middle">Context</text>
+
+  <!-- Node 2: Interpretation (top-right) -->
+  <circle cx="375" cy="155" r="22" fill="#1e1e3a" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="375" y="153" font-family="Arial, sans-serif" font-size="8" fill="#93c5fd" text-anchor="middle">Interpret-</text>
+  <text x="375" y="163" font-family="Arial, sans-serif" font-size="8" fill="#93c5fd" text-anchor="middle">ation</text>
+
+  <!-- Node 3: Conversation (bottom-right) -->
+  <circle cx="355" cy="285" r="22" fill="#1e1e3a" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="355" y="283" font-family="Arial, sans-serif" font-size="8" fill="#a5b4fc" text-anchor="middle">Conver-</text>
+  <text x="355" y="293" font-family="Arial, sans-serif" font-size="8" fill="#a5b4fc" text-anchor="middle">sation</text>
+
+  <!-- Node 4: Memory (bottom-left) -->
+  <circle cx="205" cy="285" r="22" fill="#1e1e3a" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="205" y="289" font-family="Arial, sans-serif" font-size="9" fill="#a5b4fc" text-anchor="middle">Memory</text>
+
+  <!-- Node 5: Policy (top-left) -->
+  <circle cx="185" cy="155" r="22" fill="#1e1e3a" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="185" y="159" font-family="Arial, sans-serif" font-size="9" fill="#93c5fd" text-anchor="middle">Policy</text>
+
+  <!-- Directed lines from each node to Orchestrator -->
+  <line x1="280" y1="142" x2="280" y2="192" stroke="#3b82f6" stroke-width="1.2" opacity="0.5"/>
+  <line x1="355" y1="170" x2="305" y2="205" stroke="#3b82f6" stroke-width="1.2" opacity="0.5"/>
+  <line x1="340" y1="268" x2="300" y2="240" stroke="#4F46E5" stroke-width="1.2" opacity="0.5"/>
+  <line x1="222" y1="270" x2="260" y2="240" stroke="#4F46E5" stroke-width="1.2" opacity="0.5"/>
+  <line x1="205" y1="170" x2="255" y2="205" stroke="#3b82f6" stroke-width="1.2" opacity="0.5"/>
+
+  <!-- Arrowheads (small triangles pointing to orchestrator) -->
+  <polygon points="280,192 275,200 285,200" fill="#3b82f6" opacity="0.7"/>
+  <polygon points="305,205 300,213 310,210" fill="#3b82f6" opacity="0.7"/>
+  <polygon points="300,240 296,248 306,245" fill="#4F46E5" opacity="0.7"/>
+  <polygon points="260,240 254,245 260,248" fill="#4F46E5" opacity="0.7"/>
+  <polygon points="255,205 250,210 258,213" fill="#3b82f6" opacity="0.7"/>
+
+  <!-- ===== 3-CHECKPOINT TRANSACTION GATEWAY ===== -->
+  <!-- Label -->
+  <text x="280" y="340" font-family="Arial, sans-serif" font-size="10" fill="#6b7280" text-anchor="middle">3-Checkpoint Transaction Gateway</text>
+
+  <!-- Box 1: Account Check -->
+  <rect x="120" y="355" width="110" height="36" rx="6" fill="#1e1e3a" stroke="#2563EB" stroke-width="1"/>
+  <text x="175" y="377" font-family="Arial, sans-serif" font-size="10" fill="#93c5fd" text-anchor="middle">Account Check</text>
+
+  <!-- Arrow 1→2 -->
+  <line x1="230" y1="373" x2="255" y2="373" stroke="#3b82f6" stroke-width="1.5"/>
+  <polygon points="255,370 262,373 255,376" fill="#3b82f6"/>
+
+  <!-- Box 2: ML Engine -->
+  <rect x="262" y="355" width="100" height="36" rx="6" fill="#1e1e3a" stroke="#4338ca" stroke-width="1"/>
+  <text x="312" y="377" font-family="Arial, sans-serif" font-size="10" fill="#a5b4fc" text-anchor="middle">ML Engine</text>
+
+  <!-- Arrow 2→3 -->
+  <line x1="362" y1="373" x2="387" y2="373" stroke="#4F46E5" stroke-width="1.5"/>
+  <polygon points="387,370 394,373 387,376" fill="#4F46E5"/>
+
+  <!-- Box 3: Agent Reasoning -->
+  <rect x="394" y="355" width="120" height="36" rx="6" fill="#1e1e3a" stroke="#4F46E5" stroke-width="1"/>
+  <text x="454" y="377" font-family="Arial, sans-serif" font-size="10" fill="#c7d2fe" text-anchor="middle">Agent Reasoning</text>
+
+  <!-- ===== RIGHT SIDE: Additional visual elements ===== -->
+  <!-- SHAP icon area -->
+  <rect x="560" y="110" width="200" height="80" rx="8" fill="#1e1e3a" stroke="#2563EB" stroke-width="0.8" opacity="0.6"/>
+  <text x="660" y="135" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#93c5fd" text-anchor="middle">SHAP Explainability</text>
+  <!-- SHAP bar chart mockup -->
+  <rect x="585" y="145" width="60" height="6" rx="2" fill="#2563EB" opacity="0.7"/>
+  <rect x="585" y="155" width="45" height="6" rx="2" fill="#3b82f6" opacity="0.6"/>
+  <rect x="585" y="165" width="80" height="6" rx="2" fill="#4F46E5" opacity="0.7"/>
+  <rect x="585" y="175" width="35" height="6" rx="2" fill="#6366f1" opacity="0.5"/>
+  <text x="580" y="151" font-family="Arial, sans-serif" font-size="7" fill="#6b7280" text-anchor="end">amt</text>
+  <text x="580" y="161" font-family="Arial, sans-serif" font-size="7" fill="#6b7280" text-anchor="end">freq</text>
+  <text x="580" y="171" font-family="Arial, sans-serif" font-size="7" fill="#6b7280" text-anchor="end">risk</text>
+  <text x="580" y="181" font-family="Arial, sans-serif" font-size="7" fill="#6b7280" text-anchor="end">vel</text>
+
+  <!-- Scam Drill box -->
+  <rect x="560" y="210" width="200" height="55" rx="8" fill="#1e1e3a" stroke="#4F46E5" stroke-width="0.8" opacity="0.6"/>
+  <text x="660" y="233" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#a5b4fc" text-anchor="middle">Scam Drill Simulator</text>
+  <text x="660" y="250" font-family="Arial, sans-serif" font-size="9" fill="#6b7280" text-anchor="middle">8 gamified scam-script exercises</text>
+
+  <!-- Banking features list -->
+  <rect x="560" y="280" width="200" height="70" rx="8" fill="#1e1e3a" stroke="#3b82f6" stroke-width="0.8" opacity="0.4"/>
+  <text x="575" y="298" font-family="Arial, sans-serif" font-size="8" fill="#6b7280">▸ Passbook Ledger</text>
+  <text x="575" y="312" font-family="Arial, sans-serif" font-size="8" fill="#6b7280">▸ Virtual Cards</text>
+  <text x="575" y="326" font-family="Arial, sans-serif" font-size="8" fill="#6b7280">▸ Fixed Deposits / P2P</text>
+  <text x="575" y="340" font-family="Arial, sans-serif" font-size="8" fill="#6b7280">▸ Safety Integrity Score</text>
+
+  <!-- ===== TECH PILLS ===== -->
+  <rect x="40" y="412" width="75" height="24" rx="12" fill="#2563EB" opacity="0.2" stroke="#2563EB" stroke-width="0.8"/>
+  <text x="77" y="428" font-family="Arial, sans-serif" font-size="10" fill="#93c5fd" text-anchor="middle">LangGraph</text>
+
+  <rect x="125" y="412" width="50" height="24" rx="12" fill="#3b82f6" opacity="0.2" stroke="#3b82f6" stroke-width="0.8"/>
+  <text x="150" y="428" font-family="Arial, sans-serif" font-size="10" fill="#93c5fd" text-anchor="middle">Groq</text>
+
+  <rect x="185" y="412" width="62" height="24" rx="12" fill="#4F46E5" opacity="0.2" stroke="#4F46E5" stroke-width="0.8"/>
+  <text x="216" y="428" font-family="Arial, sans-serif" font-size="10" fill="#a5b4fc" text-anchor="middle">FastAPI</text>
+
+  <rect x="257" y="412" width="52" height="24" rx="12" fill="#4338ca" opacity="0.2" stroke="#4338ca" stroke-width="0.8"/>
+  <text x="283" y="428" font-family="Arial, sans-serif" font-size="10" fill="#a5b4fc" text-anchor="middle">SHAP</text>
+
+  <rect x="319" y="412" width="55" height="24" rx="12" fill="#6366f1" opacity="0.2" stroke="#6366f1" stroke-width="0.8"/>
+  <text x="347" y="428" font-family="Arial, sans-serif" font-size="10" fill="#c7d2fe" text-anchor="middle">SQLite</text>
+
+  <!-- Bottom accent line -->
+  <rect x="0" y="446" width="800" height="4" fill="url(#accent)"/>
 </svg>

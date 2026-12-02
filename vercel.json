@@ -3,11 +3,21 @@
   "redirects": [
     {
       "source": "/story",
-      "destination": "/",
+      "destination": "/town/",
       "permanent": false
     },
     {
       "source": "/story/(.*)",
+      "destination": "/town/",
+      "permanent": false
+    },
+    {
+      "source": "/classic",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/classic/(.*)",
       "destination": "/",
       "permanent": false
     }

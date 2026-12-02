@@ -74,7 +74,7 @@ export default function Navigation({ activeView = 'portfolio', onViewChange }: N
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             {activeView === 'portfolio' && navLinks.map((link) => (
               <a
                 key={link.name}
@@ -104,6 +104,12 @@ export default function Navigation({ activeView = 'portfolio', onViewChange }: N
 
           {/* Theme Toggle & Mobile Menu */}
           <div className="flex items-center gap-2">
+            <a
+              href="/town/"
+              className="whitespace-nowrap px-3 py-1.5 text-sm font-semibold rounded-full border border-indigo-500/40 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-all"
+            >
+              3D Town ↗
+            </a>
             <Button
               variant="ghost"
               size="icon"
@@ -121,7 +127,7 @@ export default function Navigation({ activeView = 'portfolio', onViewChange }: N
             <Button
               variant="ghost"
               size="icon"
-              className="lg:hidden"
+              className="xl:hidden"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? (
@@ -136,7 +142,7 @@ export default function Navigation({ activeView = 'portfolio', onViewChange }: N
 
       {/* Mobile Menu */}
       <div
-        className={`lg:hidden transition-all duration-300 overflow-hidden ${
+        className={`xl:hidden transition-all duration-300 overflow-hidden ${
           isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
         }`}
       >

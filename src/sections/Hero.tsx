@@ -62,6 +62,14 @@ function StatItem({ value, label }: { value: string; label: string }) {
   );
 }
 
+/** Colour at position t (0..1) along the indigo, purple, pink gradient. */
+function gradientAt(t: number) {
+  const stops = [[99, 102, 241], [168, 85, 247], [236, 72, 153]];
+  const k = t < 0.5 ? 0 : 1;
+  const f = t * 2 - k;
+  return `rgb(${stops[k].map((v, c) => Math.round(v + (stops[k + 1][c] - v) * f)).join(',')})`;
+}
+
 export default function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
   const greetingRef = useRef<HTMLDivElement>(null);
@@ -225,7 +233,7 @@ export default function Hero() {
   // Split headline into characters
   const nameText = hero.headline;
   const nameChars = nameText.split('').map((char, i) => (
-    <span key={i} className="char inline-block" style={{ whiteSpace: char === ' ' ? 'pre' : 'normal' }}>
+    <span key={i} className="char inline-block" style={{ whiteSpace: char === ' ' ? 'pre' : 'normal', color: gradientAt(i / Math.max(1, nameText.length - 1)) }}>
       {char}
     </span>
   ));
@@ -279,7 +287,7 @@ export default function Hero() {
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-4"
             style={{ perspective: '1000px' }}
           >
-            <span className="text-gradient">{nameChars}</span>
+            <span>{nameChars}</span>
           </h1>
 
           {/* Role — Typewriter */}

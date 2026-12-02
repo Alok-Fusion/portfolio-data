@@ -14,10 +14,10 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      // Two pages: the 3D town at / and the classic portfolio at /classic/
+      // Two pages: the portfolio at / and the 3D town showcase at /town/
       input: {
         main: path.resolve(__dirname, "index.html"),
-        classic: path.resolve(__dirname, "classic/index.html"),
+        town: path.resolve(__dirname, "town/index.html"),
       },
     },
   },

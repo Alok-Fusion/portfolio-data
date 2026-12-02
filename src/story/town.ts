@@ -144,7 +144,7 @@ export class Town {
   private chatIndex = 0;
   private audio: AudioContext | null = null;
 
-  constructor(private canvas: HTMLCanvasElement, private labelLayer: HTMLElement, private counts: Partial<Record<PlaceId, number>>) {
+  constructor(private canvas: HTMLCanvasElement, private labelLayer: HTMLElement, private signs: Record<PlaceId, string>) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     this.renderer.shadowMap.enabled = true;
@@ -394,7 +394,7 @@ export class Town {
   }
 
   private buildGround() {
-    this.grassMat = this.snowy(lam(C.grass));
+    this.grassMat = this.snowy(lam(C.grass, { map: this.grainTexture(110, 110) }));
     const g = mesh(new THREE.CircleGeometry(440, 72), this.grassMat, 0, 0, 0);
     g.rotation.x = -Math.PI / 2;
     g.castShadow = false;
@@ -414,7 +414,7 @@ export class Town {
       [0, 0, 62, 62, C.plaza], [-56, -56, 38, 38, C.lot], [0, -56, 62, 38, C.lot], [56, -56, 38, 38, C.lot],
       [-56, 0, 38, 62, C.lot], [56, 0, 38, 62, C.lot], [-56, 56, 38, 38, C.lot], [0, 56, 62, 38, C.lot], [56, 56, 38, 38, C.lot],
     ] as [number, number, number, number, string][]) {
-      const lot = mesh(new THREE.BoxGeometry(w, 0.4, d), lam(col), x, 0.2, z);
+      const lot = mesh(new THREE.BoxGeometry(w, 0.4, d), lam(col, { map: this.grainTexture(w / 8, d / 8, true) }), x, 0.2, z);
       lot.castShadow = false;
       this.scene.add(lot);
     }
@@ -423,6 +423,38 @@ export class Town {
     pond.rotation.x = -Math.PI / 2;
     pond.scale.set(1.4, 1, 1);
     this.scene.add(pond);
+  }
+
+  /** Near-white grain (or paving joints) that adds surface detail without changing the base colour. */
+  private grainTexture(rx: number, ry: number, tiles = false) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const x = c.getContext('2d')!;
+    x.fillStyle = '#ffffff';
+    x.fillRect(0, 0, 128, 128);
+    const r = rng(tiles ? 91 : 29);
+    if (tiles) {
+      for (let i = 0; i < 4; i++) {
+        for (let j = 0; j < 4; j++) {
+          const v = 236 + Math.floor(r() * 19);
+          x.fillStyle = `rgb(${v},${v},${v})`;
+          x.fillRect(i * 32 + 1, j * 32 + 1, 30, 30);
+          x.fillStyle = 'rgba(0,0,0,0.12)';
+          x.fillRect(i * 32, j * 32, 32, 1);
+          x.fillRect(i * 32, j * 32, 1, 32);
+        }
+      }
+    }
+    for (let i = 0; i < (tiles ? 260 : 1100); i++) {
+      x.fillStyle = r() > 0.35 ? `rgba(40,70,20,${0.05 + r() * 0.13})` : `rgba(255,255,255,${0.4 + r() * 0.5})`;
+      x.fillRect(r() * 128, r() * 128, 1 + r() * 2, tiles ? 1 + r() : 2 + r() * 4);
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(rx, ry);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
   }
 
   private roadTexture(len: number) {
@@ -1141,8 +1173,21 @@ export class Town {
     for (const [x, z] of [[-27, -27], [27, -27], [-27, 27], [27, 27], [-27, 0], [27, 0]]) spots.push([x, z, 0.8]);
     const n = spots.length;
     const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.45, 2.4, 6), lam(C.wood), n);
-    const leafA = new THREE.InstancedMesh(new THREE.ConeGeometry(2.2, 5, 7), this.snowy(lam('#3f9d4f')), n);
-    const leafB = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.3, 0), this.snowy(lam('#5cb85c')), n);
+    // layered pines and clumped crowns instead of a single cone or ball
+    const merged = (parts: THREE.BufferGeometry[]) => mergeGeometries(parts.map((p) => (p.index ? p.toNonIndexed() : p)))!;
+    const pine = merged([
+      new THREE.ConeGeometry(2.4, 2.8, 8).translate(0, -1.2, 0),
+      new THREE.ConeGeometry(1.95, 2.5, 8).translate(0, 0.25, 0),
+      new THREE.ConeGeometry(1.4, 2.3, 8).translate(0, 1.65, 0),
+    ]);
+    const crown = merged([
+      new THREE.IcosahedronGeometry(1.85, 0),
+      new THREE.IcosahedronGeometry(1.25, 0).translate(1.35, -0.45, 0.35),
+      new THREE.IcosahedronGeometry(1.15, 0).translate(-1.25, -0.35, -0.5),
+      new THREE.IcosahedronGeometry(1.1, 0).translate(0.15, 1.35, -0.2),
+    ]);
+    const leafA = new THREE.InstancedMesh(pine, this.snowy(lam('#3f9d4f')), n);
+    const leafB = new THREE.InstancedMesh(crown, this.snowy(lam('#5cb85c')), n);
     const m = new THREE.Matrix4();
     const q = new THREE.Quaternion();
     const s = new THREE.Vector3();
@@ -1156,11 +1201,28 @@ export class Town {
       m.compose(new THREE.Vector3(x, 4 * k, z), q, round ? s : new THREE.Vector3(0.001, 0.001, 0.001));
       leafB.setMatrixAt(i, m);
     });
+    const tint = new THREE.Color();
+    spots.forEach((_, i) => {
+      tint.setHSL(0.22 + r() * 0.12, 0.35 * r(), 0.84 + r() * 0.16);
+      leafA.setColorAt(i, tint);
+      leafB.setColorAt(i, tint);
+    });
     for (const im of [trunk, leafA, leafB]) {
       im.castShadow = true;
       im.receiveShadow = true;
       this.scene.add(im);
     }
+    // soft contact shadow under every tree
+    const shade = new THREE.InstancedMesh(
+      new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ map: this.softTex, color: '#14200c', transparent: true, opacity: 0.4, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }),
+      n,
+    );
+    spots.forEach(([x, z, k], i) => {
+      m.compose(new THREE.Vector3(x, 0.46, z), q, s.set(7 * k, 1, 7 * k));
+      shade.setMatrixAt(i, m);
+    });
+    this.scene.add(shade);
   }
 
   /** Benches and flowerbeds so the bigger blocks feel like places, not empty lots. */
@@ -1615,8 +1677,8 @@ export class Town {
     for (const p of PLACES) {
       const el = document.createElement('button');
       el.className = 'place-label';
-      const n = this.counts[p.id];
-      el.innerHTML = `<b>${p.name}</b><span>${p.section}${n ? ` · ${n}` : ''}</span>`;
+      el.innerHTML = `<b>${p.name}</b><span>${this.signs[p.id]}</span>`;
+      el.title = p.section;
       el.addEventListener('click', () => this.onBuilding(p.id));
       el.addEventListener('pointerenter', () => (this.hovered = p.id));
       el.addEventListener('pointerleave', () => (this.hovered = null));

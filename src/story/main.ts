@@ -26,7 +26,7 @@ const placeOf = (id: PlaceId) => PLACES.find((p) => p.id === id)!;
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 const link = (href: string, text: string, primary = false) =>
-  `<a class="btn${primary ? ' primary' : ''}" href="${esc(href)}" ${href.startsWith('mailto:') || href.startsWith('/classic/') ? '' : 'target="_blank" rel="noopener"'}>${text}</a>`;
+  `<a class="btn${primary ? ' primary' : ''}" href="${esc(href)}" ${href.startsWith('mailto:') || href.startsWith('/') ? '' : 'target="_blank" rel="noopener"'}>${text}</a>`;
 
 /* ------------------------------------------------------------------ */
 /* What is inside each building                                       */
@@ -109,7 +109,7 @@ const EXHIBITS: Record<PlaceId, () => Exhibit[]> = {
       card('LinkedIn', 'linkedin.com/in/akushwaha-j', C.profile.linkedin, 'Open LinkedIn ↗', 'Connect with me and see my full career history.'),
       card('GitHub', 'github.com/Alok-Fusion', C.profile.github, 'Open GitHub ↗', 'The code behind the projects in this town.'),
       card('Medium', 'medium.com/@alokk9833', C.profile.medium, 'Open Medium ↗', C.writing.platformSubtext),
-      card('Resume', 'One page, printable', '/classic/#resume', 'Open resume', C.contact.cta[1]),
+      card('Resume', 'One page, printable', '/#resume', 'Open resume', C.contact.cta[1]),
     ];
   },
 };
@@ -225,12 +225,12 @@ document.getElementById('app')!.innerHTML = `
     </details>
     <details class="places">
       <summary class="btn small">Map ▾</summary>
-      <div>${PLACES.map((p) => `<button data-go="${p.id}"><b>${p.name}</b><span>${p.section}${counts[p.id] ? ` · ${counts[p.id]}` : ''}</span></button>`).join('')}
+      <div>${PLACES.map((p) => `<button data-go="${p.id}"><b>${p.name}</b><span>${esc(C.hero.signs[p.id])}</span></button>`).join('')}
         <hr />
         <button id="full-tour"><b>▶ Full tour</b><span>Every project and detail, about 6 minutes</span></button>
-        <a class="menu-link" href="/classic/"><b>Classic site</b><span>The traditional one-page portfolio</span></a></div>
+        <a class="menu-link" href="/"><b>Main portfolio</b><span>Everything on one page</span></a></div>
     </details>
-    <a class="btn small" href="/classic/#resume" id="resume-btn"><span class="e">📄</span><span class="t"> Resume</span></a>
+    <a class="btn small" href="/#resume" id="resume-btn"><span class="e">📄</span><span class="t"> Resume</span></a>
     <button class="btn small primary hire-open" id="hire-btn"><span class="e">✉</span><span class="t"> Hire me</span></button>
   </div>
 </header>
@@ -246,10 +246,10 @@ document.getElementById('app')!.innerHTML = `
   <p class="ml-title">Machine learning results <span>click one to see it</span></p>
   <div class="proof">${C.hero.mlResults.map((r) => `<button type="button" data-ml="${esc(r.project)}"><b>${esc(r.value)}</b><span>${esc(r.metric)}</span><strong>${esc(r.project)} →</strong><small>${esc(r.note)}</small></button>`).join('')}</div>
   <p class="ml-more">25+ shipped projects · 1 published paper · MSc CGPA 8.57</p>
-  <div class="stack-row">${C.hero.stack.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
+  <button type="button" class="worked" id="worked"><em>Worked at</em>${C.hero.workedAt.map((n) => `<span>${esc(n)}</span>`).join('')}</button>
   <div class="row cta-row">
-    <button class="btn primary big hire-open">✉ Hire me</button>
-    <button id="start-tour" class="btn big">▶ 90-second tour</button>
+    <button id="start-tour" class="btn primary big">▶ Guided tour of my work · 90 s</button>
+    <button class="btn big hire-open">✉ Hire me</button>
     <button id="explore" class="btn big ghost">Explore ›</button>
   </div>
   <p class="tip">Step inside any building to see the work behind the numbers.</p>
@@ -264,7 +264,7 @@ document.getElementById('app')!.innerHTML = `
   <button class="hrow" id="copy-mail"><i>⧉</i><span><b>Copy email address</b><small>Paste it anywhere</small></span><em id="copy-state">Copy</em></button>
   <a class="hrow" href="${esc(C.profile.linkedin)}" target="_blank" rel="noopener"><i>in</i><span><b>LinkedIn</b><small>linkedin.com/in/akushwaha-j</small></span><em>↗</em></a>
   <a class="hrow" href="${esc(C.profile.github)}" target="_blank" rel="noopener"><i>⌥</i><span><b>GitHub</b><small>github.com/Alok-Fusion</small></span><em>↗</em></a>
-  <a class="hrow" href="/classic/#resume"><i>📄</i><span><b>Resume</b><small>One page, printable</small></span><em>→</em></a>
+  <a class="hrow" href="/#resume"><i>📄</i><span><b>Resume</b><small>One page, printable</small></span><em>→</em></a>
 </dialog>
 
 <aside id="panel" class="card" data-blocker hidden aria-live="polite">
@@ -297,7 +297,7 @@ document.getElementById('app')!.innerHTML = `
   <div class="row"><button class="btn small primary hire-open">✉ Hire me</button><button id="toast-full" class="btn small">Full tour</button><button id="toast-again" class="btn small">↻ Quick again</button><button id="toast-ok" class="btn small">Explore</button></div>
 </div>
 
-<noscript><p class="card">This town needs JavaScript. <a href="/classic/">Open the classic portfolio</a>.</p></noscript>`;
+<noscript><p class="card">This town needs JavaScript. <a href="/">Open the main portfolio</a>.</p></noscript>`;
 
 const $ = (id: string) => document.getElementById(id)!;
 const panel = $('panel');
@@ -476,6 +476,7 @@ $('p-close').addEventListener('click', () => (state.inside ? (state.item >= 0 ? 
 $('exit-btn').addEventListener('click', () => leave());
 for (const id of ['start-tour', 'tour-btn']) $(id).addEventListener('click', () => runTour(0));
 $('explore').addEventListener('click', () => welcome.classList.add('gone'));
+$('worked').addEventListener('click', () => quickEnter('office'));
 document.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) =>
   b.addEventListener('click', () => {
     (b.closest('details') as HTMLDetailsElement).open = false;
@@ -781,7 +782,7 @@ $('copy-mail').addEventListener('click', async () => {
 if (webglAvailable()) {
   const fonts = ['800 64px "Bricolage Grotesque"', '400 16px Manrope', '700 16px Manrope'];
   Promise.race([Promise.all(fonts.map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2000))]).then(() => {
-    town = new Town($('town') as HTMLCanvasElement, $('labels'), counts);
+    town = new Town($('town') as HTMLCanvasElement, $('labels'), C.hero.signs);
     town.chatter = chatter;
     if (import.meta.env.DEV) (window as unknown as { __town: Town }).__town = town;
     town.onSelect = (id) => {

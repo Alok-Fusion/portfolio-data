@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#1a1a2e"/></linearGradient>
+    <linearGradient id="ac" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8B5CF6"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+    <radialGradient id="glow" cx="75%" cy="45%" r="55%"><stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/><stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <rect x="470" y="95" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.18"/>
+  <rect x="528" y="95" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.33999999999999997"/>
+  <rect x="586" y="95" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.5"/>
+  <rect x="644" y="95" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.6599999999999999"/>
+  <rect x="702" y="95" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.18"/>
+  <rect x="470" y="153" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.33999999999999997"/>
+  <rect x="528" y="153" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.5"/>
+  <rect x="586" y="153" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.6599999999999999"/>
+  <rect x="644" y="153" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.18"/>
+  <rect x="702" y="153" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.33999999999999997"/>
+  <rect x="470" y="211" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.5"/>
+  <rect x="528" y="211" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.6599999999999999"/>
+  <rect x="586" y="211" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.18"/>
+  <rect x="644" y="211" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.33999999999999997"/>
+  <rect x="702" y="211" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.5"/>
+  <rect x="470" y="269" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.6599999999999999"/>
+  <rect x="528" y="269" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.18"/>
+  <rect x="586" y="269" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.33999999999999997"/>
+  <rect x="644" y="269" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.5"/>
+  <rect x="702" y="269" width="46" height="46" rx="10" fill="url(#ac)" opacity="0.6599999999999999"/>
+  <text x="56" y="150" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#e5e7eb">ImageKit Pro</text>
+  <text x="56" y="235" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="64" font-weight="800" fill="url(#ac)">20</text>
+  <text x="56" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" fill="#9ca3af">client-side image tools · zero uploads</text>
+  <rect x="56" y="310" width="90" height="4" rx="2" fill="url(#ac)"/>
+</svg>

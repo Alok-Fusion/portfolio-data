@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#1a1a2e"/></linearGradient>
+    <linearGradient id="ac" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#22C55E"/><stop offset="100%" stop-color="#EAB308"/></linearGradient>
+    <radialGradient id="glow" cx="75%" cy="45%" r="55%"><stop offset="0%" stop-color="#22C55E" stop-opacity="0.22"/><stop offset="100%" stop-color="#22C55E" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <ellipse cx="560" cy="170" rx="70" ry="38.5" transform="rotate(-30 560 170)" fill="url(#ac)" opacity="0.3"/>
+  <ellipse cx="660" cy="230" rx="55" ry="30.250000000000004" transform="rotate(-5 660 230)" fill="url(#ac)" opacity="0.42"/>
+  <ellipse cx="600" cy="290" rx="40" ry="22.0" transform="rotate(20 600 290)" fill="url(#ac)" opacity="0.54"/>
+  <ellipse cx="700" cy="140" rx="35" ry="19.25" transform="rotate(45 700 140)" fill="url(#ac)" opacity="0.6599999999999999"/>
+  <text x="56" y="150" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#e5e7eb">Krushak</text>
+  <text x="56" y="235" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="52" font-weight="800" fill="url(#ac)">en · hi · mr</text>
+  <text x="56" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" fill="#9ca3af">farmer-to-buyer marketplace + AI crop diagnosis</text>
+  <rect x="56" y="310" width="90" height="4" rx="2" fill="url(#ac)"/>
+</svg>

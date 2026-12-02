@@ -12,4 +12,13 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    rollupOptions: {
+      // Two pages: the 3D town at / and the classic portfolio at /classic/
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        classic: path.resolve(__dirname, "classic/index.html"),
+      },
+    },
+  },
 });

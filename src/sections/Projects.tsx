@@ -14,18 +14,14 @@ type Category = 'all' | ProjectCategory;
 
 const categories: { value: Category; label: string; count: number }[] = [
   { value: 'all', label: 'All Projects', count: projects.length },
-  ...Array.from(
-    new Map(
-      projects.map((project) => [
-        project.category,
-        {
-          value: project.category,
-          label: project.categoryLabel,
-          count: projects.filter((item) => item.category === project.category).length,
-        },
-      ])
-    ).values()
-  ),
+  // One chip per category, labelled by the first project in that category
+  ...projects
+    .filter((project, index) => projects.findIndex((item) => item.category === project.category) === index)
+    .map((project) => ({
+      value: project.category,
+      label: project.categoryLabel,
+      count: projects.filter((item) => item.category === project.category).length,
+    })),
 ];
 
 export default function Projects() {
@@ -143,7 +139,7 @@ export default function Projects() {
             Shipped <span className="text-gradient">Systems</span>
           </h2>
           <p className="max-w-2xl mx-auto text-muted-foreground">
-            Eight projects across published research, GenAI products, RAG APIs, graph ML, OSS tooling, computer vision, SaaS, and desktop software.
+            {projects.length} projects across published research, GenAI products, RAG APIs, graph ML, OSS tooling, computer vision, multiplayer games, SaaS, and desktop software.
           </p>
         </div>
 
@@ -254,6 +250,7 @@ export default function Projects() {
 
                   {/* Actions */}
                   <div className="flex items-center gap-2 mt-auto">
+                    {project.github && (
                     <a
                       href={project.github}
                       target="_blank"
@@ -269,6 +266,7 @@ export default function Projects() {
                         GitHub
                       </Button>
                     </a>
+                    )}
                     {(project as any).demo && (
                       <a
                         href={(project as any).demo}

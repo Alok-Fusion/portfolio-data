@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#1a1a2e"/></linearGradient>
+    <linearGradient id="ac" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#06B6D4"/><stop offset="100%" stop-color="#6366F1"/></linearGradient>
+    <radialGradient id="glow" cx="75%" cy="45%" r="55%"><stop offset="0%" stop-color="#06B6D4" stop-opacity="0.22"/><stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <path d="M460 120 C 540 80, 600 160, 680 120 S 760 90, 780 120" stroke="url(#ac)" stroke-width="3" fill="none" opacity="0.25"/>
+  <path d="M460 165 C 540 125, 600 205, 680 165 S 760 135, 780 165" stroke="url(#ac)" stroke-width="3" fill="none" opacity="0.4"/>
+  <path d="M460 210 C 540 170, 600 250, 680 210 S 760 180, 780 210" stroke="url(#ac)" stroke-width="3" fill="none" opacity="0.55"/>
+  <path d="M460 255 C 540 215, 600 295, 680 255 S 760 225, 780 255" stroke="url(#ac)" stroke-width="3" fill="none" opacity="0.7"/>
+  <path d="M460 300 C 540 260, 600 340, 680 300 S 760 270, 780 300" stroke="url(#ac)" stroke-width="3" fill="none" opacity="0.85"/>
+  <text x="56" y="150" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#e5e7eb">AdvRoNIDS</text>
+  <text x="56" y="235" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="52" font-weight="800" fill="url(#ac)">25% → 88%</text>
+  <text x="56" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" fill="#9ca3af">accuracy under adversarial attack</text>
+  <rect x="56" y="310" width="90" height="4" rx="2" fill="url(#ac)"/>
+</svg>

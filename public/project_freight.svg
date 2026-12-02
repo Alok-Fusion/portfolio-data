@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#1a1a2e"/></linearGradient>
+    <linearGradient id="ac" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#84CC16"/></linearGradient>
+    <radialGradient id="glow" cx="75%" cy="45%" r="55%"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <path d="M470 300 L503 270 L536 285 L569 230 L602 245 L635 190 L668 200 L701 150 L734 160 L767 120" stroke="url(#ac)" stroke-width="4" fill="none"/>
+  <circle cx="470" cy="318" r="4" fill="#84CC16" opacity="0.6"/>
+  <circle cx="503" cy="252" r="4" fill="#84CC16" opacity="0.6"/>
+  <circle cx="536" cy="303" r="4" fill="#84CC16" opacity="0.6"/>
+  <circle cx="569" cy="212" r="4" fill="#84CC16" opacity="0.6"/>
+  <circle cx="602" cy="263" r="4" fill="#84CC16" opacity="0.6"/>
+  <circle cx="635" cy="172" r="4" fill="#84CC16" opacity="0.6"/>
+  <circle cx="668" cy="218" r="4" fill="#84CC16" opacity="0.6"/>
+  <circle cx="701" cy="132" r="4" fill="#84CC16" opacity="0.6"/>
+  <circle cx="734" cy="178" r="4" fill="#84CC16" opacity="0.6"/>
+  <circle cx="767" cy="102" r="4" fill="#84CC16" opacity="0.6"/>
+  <text x="56" y="150" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#e5e7eb">Freight Rate Model</text>
+  <text x="56" y="235" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="52" font-weight="800" fill="url(#ac)">R² 0.824</text>
+  <text x="56" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" fill="#9ca3af">CatBoost · MAE $133 on 12,000 loads</text>
+  <rect x="56" y="310" width="90" height="4" rx="2" fill="url(#ac)"/>
+</svg>

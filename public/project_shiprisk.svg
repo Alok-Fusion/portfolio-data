@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#1a1a2e"/></linearGradient>
+    <linearGradient id="ac" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#EF4444"/></linearGradient>
+    <radialGradient id="glow" cx="75%" cy="45%" r="55%"><stop offset="0%" stop-color="#F97316" stop-opacity="0.22"/><stop offset="100%" stop-color="#F97316" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <rect x="470" y="187.4" width="28" height="142.6" rx="6" fill="url(#ac)" opacity="0.6599999999999999"/>
+  <rect x="512" y="127.60000000000002" width="28" height="202.39999999999998" rx="6" fill="url(#ac)" opacity="0.79"/>
+  <rect x="554" y="226.5" width="28" height="103.49999999999999" rx="6" fill="url(#ac)" opacity="0.575"/>
+  <rect x="596" y="118.4" width="28" height="211.6" rx="6" fill="url(#ac)" opacity="0.81"/>
+  <rect x="638" y="169.0" width="28" height="161.0" rx="6" fill="url(#ac)" opacity="0.7"/>
+  <rect x="680" y="249.5" width="28" height="80.5" rx="6" fill="url(#ac)" opacity="0.5249999999999999"/>
+  <rect x="722" y="146.0" width="28" height="184.0" rx="6" fill="url(#ac)" opacity="0.75"/>
+  <text x="56" y="150" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#e5e7eb">ship-risk</text>
+  <text x="56" y="235" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="64" font-weight="800" fill="url(#ac)">0-100</text>
+  <text x="56" y="280" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" fill="#9ca3af">AI-code readiness score · 112 tests</text>
+  <rect x="56" y="310" width="90" height="4" rx="2" fill="url(#ac)"/>
+</svg>

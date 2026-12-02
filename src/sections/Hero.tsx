@@ -17,12 +17,10 @@ const floatingClassNames = [
 
 function useCountUp(target: string, duration = 1500) {
   const [display, setDisplay] = useState('0');
-  const hasAnimated = useRef(false);
 
   useEffect(() => {
-    if (hasAnimated.current) return;
-    hasAnimated.current = true;
-
+    // No "ran once" guard: React StrictMode runs effects twice in dev, and a
+    // guard left the first run's timer cleared and the counter stuck at 0.
     const isPercent = target.endsWith('%');
     const hasPlus = target.includes('+');
     const numStr = target.replace(/[%+]/g, '');
@@ -40,8 +38,12 @@ function useCountUp(target: string, duration = 1500) {
       let formatted = isFloat ? current.toFixed(numStr.split('.')[1]?.length || 1) : Math.round(current).toString();
       if (isPercent) formatted += '%';
       if (hasPlus) formatted += '+';
+      if (step >= steps) {
+        clearInterval(interval);
+        setDisplay(target);
+        return;
+      }
       setDisplay(formatted);
-      if (step >= steps) clearInterval(interval);
     }, stepTime);
 
     return () => clearInterval(interval);

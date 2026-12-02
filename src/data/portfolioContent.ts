@@ -28,6 +28,11 @@ export const portfolioContent = {
       { value: '94.1%', label: 'HemoVision Accuracy' },
       { value: '8.57', label: 'MSc CGPA' },
     ],
+    mlResults: [
+      { project: 'ClauseWise', value: '0.90', metric: 'F1, contract risk', note: 'Legal-BERT + GNN, published' },
+      { project: 'AdvRoNIDS', value: '87.96%', metric: 'accuracy under attack', note: 'baseline fell to 25.11%' },
+      { project: 'HemoVision', value: '94.1%', metric: 'test accuracy', note: 'blood cell CNN + Grad-CAM' },
+    ],
     stack: ['Legal-BERT', 'GNN', 'RAG', 'Gemini API', 'FastAPI', 'Next.js', 'PyTorch', 'FAISS'],
     floaters: ['Legal-BERT', 'Graph ML', 'RAG Systems', 'Full-Stack AI'],
   },

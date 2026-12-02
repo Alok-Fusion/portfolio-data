@@ -243,7 +243,9 @@ document.getElementById('app')!.innerHTML = `
   <h1>${esc(C.profile.name)}</h1>
   <p class="role"><span id="role-rot">${esc(C.hero.roles[0])}</span></p>
   <p class="pitch">${esc(C.hero.tagline)}</p>
-  <div class="proof">${C.hero.stats.map((t) => `<div><b>${esc(t.value)}</b><span>${esc(t.label)}</span></div>`).join('')}</div>
+  <p class="ml-title">Machine learning results <span>click one to see it</span></p>
+  <div class="proof">${C.hero.mlResults.map((r) => `<button type="button" data-ml="${esc(r.project)}"><b>${esc(r.value)}</b><span>${esc(r.metric)}</span><strong>${esc(r.project)} →</strong><small>${esc(r.note)}</small></button>`).join('')}</div>
+  <p class="ml-more">25+ shipped projects · 1 published paper · MSc CGPA 8.57</p>
   <div class="stack-row">${C.hero.stack.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
   <div class="row cta-row">
     <button class="btn primary big hire-open">✉ Hire me</button>
@@ -503,13 +505,23 @@ window.addEventListener('keydown', (e) => {
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /** Click a building: fly there and walk straight in. */
-async function quickEnter(id: PlaceId) {
+async function quickEnter(id: PlaceId, item = -1) {
   stopTour();
   if (state.inside) await leave();
   visit(id);
   await sleep(1300);
-  if (state.place === id && !state.inside) goInside(id);
+  if (state.place === id && !state.inside) goInside(id, item);
 }
+
+/** The ML results on the welcome card go straight to that project's exhibit. */
+document.querySelectorAll<HTMLButtonElement>('[data-ml]').forEach((b) =>
+  b.addEventListener('click', () => {
+    const p = projects.find((x) => x.title === b.dataset.ml);
+    if (!p) return;
+    const id = homeOf(p);
+    quickEnter(id, exhibitsOf(id).findIndex((e) => e.title === p.title));
+  }),
+);
 
 /* ------------------------------ automated tour ------------------------------ */
 

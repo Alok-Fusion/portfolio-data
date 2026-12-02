@@ -1,4 +1,8 @@
 import './story.css';
+import { inject } from '@vercel/analytics';
+
+// Vercel Web Analytics: counts visitors and page views (no cookies)
+inject();
 import { portfolioContent as C } from '../data/portfolioContent';
 import { Town, PLACES, webglAvailable, type PlaceId } from './town';
 import { Interior, blip, type Exhibit } from './interior';
